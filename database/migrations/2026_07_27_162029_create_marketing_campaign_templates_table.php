@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('marketing_campaign_templates', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->enum('platform', ['google_ads', 'meta_ads', 'instagram_ads', 'tiktok_ads', 'snapchat_ads', 'other']);
+            $table->string('headline')->nullable();
+            $table->text('description')->nullable();
+            $table->string('cta')->nullable();
+            $table->text('keywords')->nullable();
+            $table->text('notes')->nullable();
+            $table->boolean('status')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('marketing_campaign_templates');
+    }
+};

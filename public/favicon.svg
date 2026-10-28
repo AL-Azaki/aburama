@@ -1,0 +1,13 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<circle cx="256" cy="256" r="240" fill="#081629"/>
+<g fill="#FFFFFF">
+<polygon points="175,150 90,370 132,370"/>
+<polygon points="175,150 260,370 218,370"/>
+<polygon points="148,265 202,265 208,300 142,300"/>
+</g>
+<g fill="#F59E0B">
+<polygon points="270,150 430,150 430,195 270,195"/>
+<polygon points="430,195 365,195 270,325 335,325"/>
+<polygon points="270,325 430,325 430,370 270,370"/>
+</g>
+</svg>

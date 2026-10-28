@@ -1,0 +1,147 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { ApiClient } from '../lib/api';
+
+interface Settings {
+  companyNameAr?: string;
+  companyNameEn?: string;
+  logoUrl?: string;
+  faviconUrl?: string;
+  ogImageUrl?: string;
+  siteTitle?: string;
+  copyrightText?: string;
+  siteName: string;
+  siteDescription: string;
+  contactEmail: string;
+  contactPhone: string;
+  whatsappNumber: string;
+  facebook: string;
+  twitter: string;
+  instagram: string;
+  snapchat: string;
+  tiktok: string;
+  theme: string;
+  language: string;
+  googleBusinessName?: string;
+  googleMapsUrl?: string;
+  googleReviewUrl?: string;
+  googlePlaceId?: string;
+  googleLatitude?: string;
+  googleLongitude?: string;
+  googleEnableReviewButton?: string;
+  googleEnableUtmTracking?: string;
+  
+  // Tracking & Analytics
+  googleAnalyticsId?: string;
+  googleAnalyticsEnabled?: string;
+  gtmId?: string;
+  gtmEnabled?: string;
+  metaPixelId?: string;
+  metaPixelEnabled?: string;
+  tiktokPixelId?: string;
+  tiktokPixelEnabled?: string;
+  snapchatPixelId?: string;
+  snapchatPixelEnabled?: string;
+  googleSearchConsoleId?: string;
+  googleSearchConsoleEnabled?: string;
+}
+
+interface SettingsContextType {
+  settings: Settings | null;
+  loading: boolean;
+  refreshSettings: () => Promise<void>;
+}
+
+const SettingsContext = createContext<SettingsContextType>({
+  settings: null,
+  loading: true,
+  refreshSettings: async () => {},
+});
+
+export function SettingsProvider({ children }: { children: React.ReactNode }) {
+  const [settings, setSettings] = useState<Settings | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const fetchSettings = async () => {
+    try {
+      const res = await ApiClient.get<{ [key: string]: string }>('/settings');
+      
+      const defaultSettings = {
+        companyNameAr: 'أبو راما',
+        companyNameEn: 'Abu Rama',
+        logoUrl: '/logo.jpg',
+        faviconUrl: '/favicon.ico',
+        ogImageUrl: '/logo.jpg',
+        siteTitle: '',
+        copyrightText: '',
+        siteName: '',
+        siteDescription: '',
+        contactEmail: 'info@aburama.com',
+        contactPhone: '+966 50 639 6004',
+        whatsappNumber: '966506396004',
+        facebook: 'https://facebook.com/aburama',
+        twitter: 'https://twitter.com/aburama',
+        instagram: 'https://instagram.com/aburama',
+        snapchat: 'https://snapchat.com/add/aburama',
+        tiktok: 'https://tiktok.com/@aburama',
+        theme: 'light',
+        language: 'ar',
+        googleBusinessName: 'أبو راما للحلول الكهربائية',
+        googleMapsUrl: 'https://maps.google.com/?cid=1234567890',
+        googleReviewUrl: 'https://g.page/r/1234567890/review',
+        googlePlaceId: 'ChIJxxxxxxxxxxxx',
+        googleLatitude: '21.7583',
+        googleLongitude: '39.1417',
+        googleEnableReviewButton: '1',
+        googleEnableUtmTracking: '1'
+      };
+
+      const data = { ...defaultSettings, ...(res.data || {}) };
+      setSettings(data);
+    } catch (error) {
+      console.error('Failed to fetch settings:', error);
+      setSettings({
+        companyNameAr: 'أبو راما',
+        companyNameEn: 'Abu Rama',
+        logoUrl: '/logo.jpg',
+        faviconUrl: '/favicon.ico',
+        ogImageUrl: '/logo.jpg',
+        siteTitle: '',
+        copyrightText: '',
+        siteName: '',
+        siteDescription: '',
+        contactEmail: 'info@aburama.com',
+        contactPhone: '+966506396004',
+        whatsappNumber: '966506396004',
+        facebook: 'https://facebook.com/aburama',
+        twitter: 'https://twitter.com/aburama',
+        instagram: 'https://instagram.com/aburama',
+        snapchat: 'https://snapchat.com/add/aburama',
+        tiktok: 'https://tiktok.com/@aburama',
+        theme: 'light',
+        language: 'ar',
+        googleBusinessName: 'أبو راما للحلول الكهربائية',
+        googleMapsUrl: 'https://maps.google.com/?cid=1234567890',
+        googleReviewUrl: 'https://g.page/r/1234567890/review',
+        googlePlaceId: 'ChIJxxxxxxxxxxxx',
+        googleLatitude: '21.7583',
+        googleLongitude: '39.1417',
+        googleEnableReviewButton: '1',
+        googleEnableUtmTracking: '1'
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSettings();
+  }, []);
+
+  return (
+    <SettingsContext.Provider value={{ settings, loading, refreshSettings: fetchSettings }}>
+      {children}
+    </SettingsContext.Provider>
+  );
+}
+
+export const useSettings = () => useContext(SettingsContext);

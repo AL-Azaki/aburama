@@ -1,0 +1,547 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "requestService": "Request Service"
+  },
+  "trust": {
+    "response": "⚡ Fast response for all your facility emergencies",
+    "secure": "🔒 Total safety and real warranties on all installations"
+  },
+  "home": {
+    "badge": "🛡️ Your Trusted Partner for Professional Home Installation & Maintenance",
+    "title": "Smart Infrastructure",
+    "titleHighlight": "For Lasting Comfort",
+    "subtitle": "We provide comprehensive engineering and technical solutions for villas and commercial projects in Saudi Arabia. From smart electrical setups and strong internet networks to advanced security cameras, plumbing, and interior decor. We guarantee high-quality execution with real warranties.",
+    "cta": "Request Service Now",
+    "explore": "Explore Services",
+    "features": {
+      "f1Title": "Professional Execution",
+      "f1Desc": "A specialized technical team equipped with the latest tools to ensure the highest quality and safety standards.",
+      "f2Title": "Service Guarantee",
+      "f2Desc": "We provide a real and binding warranty on all our installation and maintenance work to protect your investment.",
+      "f3Title": "Fast Response",
+      "f3Desc": "We value your time, so we commit to arriving on schedule and completing the work accurately and quickly."
+    },
+    "emergencyTitle": "Facing an Emergency?",
+    "emergencyDesc": "Contact us now via WhatsApp and we will send our specialized team immediately to solve the issue from its roots.",
+    "emergencyBtn": "Chat on WhatsApp",
+    "detailedServices": {
+      "title": "Comprehensive Services for",
+      "titleHighlight": "Homes & Projects",
+      "desc": "We offer a complete package of technical and engineering services covering all your residential and commercial needs, ensuring the highest quality standards and strict compliance with the Saudi Building Code for lasting sustainability.",
+      "cats": {
+        "electrical": {
+          "title": "Electrical Installation & Maintenance",
+          "items": ["Safe installation for villas & smart homes", "Engineering load distribution", "Immediate repair of complex faults", "Panel testing and installation", "Strict compliance with Saudi Building Code"]
+        },
+        "network": {
+          "title": "Networks & Internet",
+          "items": ["Seamless internet coverage for all rooms", "Hidden server cabinet installation", "Modern wall network points", "Signal boosting for homes & offices", "Router installation and programming"]
+        },
+        "surveillance": {
+          "title": "Security & Surveillance Systems",
+          "items": ["High-definition night vision cameras", "Smart & fast mobile integration", "Hidden wiring preserving decor", "Secure local and cloud recording"]
+        },
+        "plumbing": {
+          "title": "Plumbing & Water Systems",
+          "items": ["High-quality insulated water networks", "Detection and repair of hidden leaks", "Installation of premium sanitary ware", "Central water purification filters"]
+        },
+        "lighting": {
+          "title": "Interior Decor & Finishes",
+          "items": ["Comfortable hidden lighting design", "Wood & marble alternative wall cladding", "Suspended ceilings and modern gypsum", "Smart & energy-saving lighting solutions"]
+        },
+        "interior": {
+          "title": "Smart Solutions & Automation",
+          "items": ["Converting homes into smart homes", "Automated curtain & AC control", "Voice command system integration"]
+        },
+        "additional": {
+          "title": "Additional Services & General Maintenance",
+          "items": ["Home theater & TV mounting", "Periodic preventive villa maintenance", "Custom integrated solutions upon request"]
+        }
+      }
+    },
+    "howWeWork": {
+      "subtitle": "OUR PROCESS",
+      "title": "How We Work?",
+      "desc": "We designed a clear and smooth workflow to ensure you receive exceptional service with full transparency and reliability, from the first moment until you receive the warranty.",
+      "steps": {
+        "s1": {
+          "title": "Request Service",
+          "desc": "Easily contact us and accurately specify the required service and location."
+        },
+        "s2": {
+          "title": "Inspection & Evaluation",
+          "desc": "Our team visits you to evaluate the work and transparently determine the final cost."
+        },
+        "s3": {
+          "title": "Professional Execution",
+          "desc": "We start working immediately using the latest equipment and the best professionals."
+        },
+        "s4": {
+          "title": "Receive Warranty",
+          "desc": "We deliver the completed work to you with a comprehensive documented warranty on service quality."
+        }
+      }
+    },
+    "projects": {
+      "title": "Our Featured Projects",
+      "subtitle": "Browse the latest projects we have implemented",
+      "empty": "No projects added yet."
+    },
+    "testimonials": {
+      "title": "Our Clients' Testimonials",
+      "subtitle": "We are proud of our clients' trust, and this is what they say about our engineering services.",
+      "addBtn": "Add Your Review",
+      "verified": "Verified ✔",
+      "empty": "Be the first to add a review about our services!"
+    }
+  },
+  "services": {
+    "title": "Our Professional",
+    "titleHighlight": "Services",
+    "subtitle": "We offer a complete range of tech, electrical, and maintenance solutions specifically designed to meet your facility's needs with the highest standards of precision.",
+    "startFrom": "Starts from",
+    "currency": "SAR",
+    "orderNow": "Order Now",
+    "ctaTitle": "Need a Custom Consultation?",
+    "ctaDesc": "Our engineering team is ready to answer your inquiries and provide the best technical solutions for your home or business.",
+    "ctaBtn": "Contact Us Now"
+  },
+  "portfolio": {
+    "title": "Our",
+    "titleHighlight": "Portfolio",
+    "subtitle": "Browse our latest projects. We take pride in the quality of our work and our attention to the finest engineering details.",
+    "all": "All",
+    "empty": "No projects in this category currently.",
+    "comingSoon": "Image Coming Soon"
+  },
+  "contact": {
+    "title": "Request",
+    "titleHighlight": "Your Service",
+    "titleAfter": "Now",
+    "subtitle": "We are here to serve you. Fill out the form below or contact us directly for an immediate engineering consultation.",
+    "infoTitle": "Contact Information",
+    "phone": "Phone",
+    "whatsapp": "Direct WhatsApp",
+    "whatsappLink": "Click here to chat",
+    "location": "Coverage Area",
+    "locationValue": "Kingdom of Saudi Arabia",
+    "hours": "Working Hours",
+    "hoursValue": "24 Hours / 7 Days",
+    "email": "Email",
+    "success": "Request Sent Successfully!",
+    "successDesc": "We will contact you shortly to confirm the details and schedule an inspection.",
+    "formName": "Full Name",
+    "formPhone": "Phone Number",
+    "formService": "Service Type",
+    "formServiceSelect": "Select a service...",
+    "formLocation": "District / Location",
+    "locationExamplePlaceholder": "e.g., Al Yasmin District...",
+    "quickAreasLabel": "Coverage Areas (Tap to select):",
+    "formDesc": "Problem Description or Request Details",
+    "formSubmit": "Send Request",
+    "formLoading": "Sending...",
+    "socialTitle": "Follow Us"
+  },
+  "footer": {
+    "about": "Abu Rama Company, your first choice for integrated technical, electrical solutions, and home maintenance. We are committed to providing the highest standards of quality and professionalism to secure and comfort your home.",
+    "quickLinks": "Quick Links",
+    "contactInfo": "Contact Info",
+    "social": "Follow Us",
+    "copyright": "Abu Rama Integrated Solutions. All rights reserved.",
+    "madeWith": "Coded with ❤️ to serve you",
+    "allRightsReserved": "All rights reserved."
+  },
+  "admin": {
+    "dashboard": "Admin Dashboard",
+    "logout": "Logout",
+    "loggingOut": "Logging Out...",
+    "nav": {
+      "home": "Overview",
+      "orders": "Orders",
+      "projects": "Projects",
+      "services": "Services",
+      "settings": "Settings",
+      "sidebar": "Sidebar",
+      "testimonials": "Testimonials",
+      "blog": "Blog",
+      "sectionMain": "Main Menu",
+      "sectionMarketing": "Marketing"
+    },
+    "marketing": {
+      "center": "Marketing Center",
+      "overview": "Overview",
+      "tracking": "Tracking & Analytics",
+      "landingPages": "Landing Pages",
+      "campaigns": "Campaign Templates",
+      "urlBuilder": "URL Builder",
+      "guide": "Usage Guide"
+    },
+    "header": {
+      "title": "Abu Rama Management System",
+      "viewSite": "View Site"
+    },
+    "role": {
+      "admin": "System Administrator"
+    },
+    "a11y": {
+      "closeMenu": "Close Menu",
+      "openMenu": "Open Menu",
+      "toggleLang": "Toggle Language",
+      "toggleTheme": "Toggle Theme"
+    },
+    "overview": {
+      "title": "System Overview",
+      "totalOrders": "Total Orders",
+      "pendingOrders": "Pending Orders",
+      "completedOrders": "Completed Orders",
+      "projects": "Published Projects",
+      "services": "Available Services",
+      "details": "View Details",
+      "recentActivity": "Recent Orders",
+      "quickActions": "Quick Actions",
+      "addNewProject": "Add New Project",
+      "viewPendingOrders": "Review Pending Orders",
+      "addNewService": "Add New Service"
+    },
+    "orders": {
+      "title": "Orders Management",
+      "refresh": "Refresh Orders",
+      "refreshing": "Refreshing...",
+      "empty": "No orders currently",
+      "status": {
+        "new": "New",
+        "pending": "Pending",
+        "in_progress": "In Progress",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "table": {
+        "orderId": "Order ID",
+        "customer": "Customer",
+        "service": "Service",
+        "date": "Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "actions": {
+        "whatsapp": "WhatsApp Message"
+      }
+    },
+    "projects": {
+      "title": "Projects Management",
+      "subtitle": "Easily manage completed projects and their image galleries.",
+      "addBtn": "Add Project",
+      "addProject": "Add New Project",
+      "editProject": "Edit Project",
+      "refreshBtn": "Refresh",
+      "empty": "No projects yet.",
+      "emptySearch": "No matching projects found.",
+      "searchPlaceholder": "Search projects...",
+      "publishing": "Publishing...",
+      "tabs": {
+        "basic": "Basic Information",
+        "media": "Media"
+      },
+      "form": {
+        "titleLabel": "Project Title *",
+        "titlePlaceholder": "e.g., Full Villa Installation...",
+        "categoryLabel": "Technical Category *",
+        "slugLabel": "Slug *",
+        "locationLabel": "District & Region (Optional)",
+        "durationLabel": "Execution Duration (Optional)",
+        "descriptionLabel": "General Description *",
+        "mediaTitle": "Project Images",
+        "addImagesBtn": "Add Images",
+        "emptyImagesTitle": "Add Project Images",
+        "emptyImagesDesc": "Click the Add Images button to select files from your device",
+        "primaryImage": "Primary Image",
+        "videoTitle": "Documentary Video (Optional)",
+        "videoUploadFile": "Upload File",
+        "videoExternalLink": "External Link",
+        "videoSaved": "Saved Video",
+        "videoReplace": "Replace",
+        "videoDragDrop": "Click to select a video or drag and drop it here",
+        "videoUrlPlaceholder": "YouTube or direct video link...",
+        "cancelBtn": "Cancel",
+        "saveChangesBtn": "Save Changes",
+        "submitBtn": "Add Project"
+      },
+      "card": {
+        "editBtn": "Edit Project",
+        "deleteBtn": "Delete",
+        "imagesCount": "+{{count}} images"
+      },
+      "deleteConfirm": {
+        "title": "Confirm Deletion",
+        "desc": "Are you sure you want to permanently delete this project?",
+        "confirmBtn": "Yes, delete"
+      },
+      "success": {
+        "added": "Project added successfully",
+        "updated": "Project updated successfully",
+        "deleted": "Project deleted successfully",
+        "imagesUploaded": "Images uploaded successfully"
+      },
+      "errors": {
+        "fetchFailed": "Failed to load projects",
+        "saveFailed": "An error occurred while saving the project",
+        "deleteFailed": "An error occurred during deletion",
+        "uploadFailed": "Failed to upload images. Please try again."
+      },
+      "loading": {
+        "fetch": "Loading projects...",
+        "save": "Saving project...",
+        "upload": "Uploading images..."
+      }
+    },
+    "services": {
+      "title": "Services Management",
+      "addBtn": "Add Service",
+      "refreshBtn": "Refresh",
+      "empty": "No services yet.",
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "hiddenBadge": "Hidden"
+      },
+      "startsFrom": "Starts from",
+      "currency": "SAR",
+      "modal": {
+        "title": "Add New Service",
+        "nameLabel": "Service Name *",
+        "namePlaceholder": "e.g., Electrical Maintenance...",
+        "priceLabel": "Starting Price (Optional)",
+        "iconLabel": "Icon Name *",
+        "iconPlaceholder": "Zap, Wifi...",
+        "statusLabel": "Status",
+        "descLabel": "Service Description *",
+        "descPlaceholder": "Write an attractive description...",
+        "cancel": "Cancel",
+        "submit": "Save & Publish"
+      }
+    }
+  },
+  "faq": {
+    "badge": "Frequently Asked Questions 💡",
+    "title": "Clear Answers to All Your",
+    "titleHighlight": "Technical & Engineering Inquiries",
+    "subtitle": "At Abu Rama, we believe in absolute transparency. Here are detailed answers to the most common questions about our foundation, installation, and maintenance services.",
+    "pricing": {
+      "q": "How is the pricing determined for installation and maintenance services at Abu Rama?",
+      "a": "We rely on a transparent pricing system based on accurate on-site inspection and project scope. We provide a detailed technical quotation outlining material costs and execution costs before starting any work, with no hidden fees."
+    },
+    "golden_warranty": {
+      "q": "What is the Golden Warranty and what does it cover?",
+      "a": "The Golden Warranty is our full commitment to the quality of our work for up to 2 years on installations. It covers all foundations and connections executed by our team, ensuring your peace of mind and facility stability."
+    },
+    "installation_All Saudi Arabia Regions": {
+      "q": "How long does response and execution take for maintenance and installation projects?",
+      "a": "We strive to respond to emergency and inspection requests as quickly as possible. The duration for executing projects and installations is precisely defined in a binding schedule tailored to the size of the villa or facility, ensuring on-time delivery."
+    },
+    "safety_standards": {
+      "q": "What safety and quality standards do you follow for electrical wiring and networks?",
+      "a": "We adhere to the highest locally approved safety codes (such as the Saudi Building Code). We exclusively use high-durability, flame-retardant cables, engineered electrical load distribution, and advanced protective breakers to prevent short circuits."
+    },
+    "smart_home_diff": {
+      "q": "What is the core difference between Smart Home electrical wiring and traditional villa wiring?",
+      "a": "Smart wiring is based on a flexible infrastructure and connections that allow remote control of lighting, AC, and curtains via smartphone, while significantly saving energy. Traditional wiring is limited and does not easily support future automation."
+    },
+    "emergency_response": {
+      "q": "Do you provide fast emergency repair and maintenance services?",
+      "a": "Yes, we offer fast and specialized technical support and maintenance. You can contact us via the direct WhatsApp button to dispatch an expert technician to efficiently address any urgent fault."
+    },
+    "consultation": {
+      "q": "Do you offer on-site technical inspection and consultation before starting execution?",
+      "a": "Absolutely. Our team visits your location to assess actual needs, provide expert technical consultation, and recommend the best technical solutions and brands suited to your budget and requirements."
+    },
+    "payment_methods": {
+      "q": "What payment methods and options are available?",
+      "a": "We offer flexible payment solutions including bank transfers, electronic payments, and milestone-based scheduled payments for villas to ensure maximum client comfort."
+    }
+  },
+  "comparisonTable": {
+    "badge": "Engineering Technical Comparison ⚖️",
+    "title": "The Core Difference Between",
+    "titleHighlight": "Abu Rama Engineering vs Regular Contracting",
+    "subtitle": "Do not compromise the safety and quality of your facility. Discover the technical standards that distinguish our execution from random market practices.",
+    "colFeature": "Comparison Criteria & Technical Standard",
+    "colModern": "Smart Engineering Setup (Abu Rama)",
+    "colTraditional": "Random Traditional Setup",
+    "row1_title": "Infrastructure & Future Flexibility",
+    "row1_modern": "Smart and organized wiring allowing future system upgrades without wall demolition.",
+    "row1_traditional": "Entangled wires without future planning, requiring wall breaking and ugly surface conduits for later additions.",
+    "row2_title": "Safety Standards",
+    "row2_modern": "Strict adherence to the Saudi Building Code, engineered load distribution, and advanced protection breakers.",
+    "row2_traditional": "Random overload on breakers and reliance on commercial materials, increasing short circuit and fire risks.",
+    "row3_title": "Long-Term ROI",
+    "row3_modern": "An investment that prolongs property life, saves energy, and eliminates recurring maintenance costs.",
+    "row3_traditional": "Initial cost seems slightly cheaper but drains money in continuous maintenance and damage repairs.",
+    "row4_title": "Warranty & Reliability",
+    "row4_modern": "A real, comprehensive warranty on installations and connections with a fast-responding specialized maintenance team.",
+    "row4_traditional": "Verbal non-binding guarantees and delays in responding during emergencies.",
+    "row5_title": "Control & Technology",
+    "row5_modern": "Infrastructure supporting modern surveillance systems and easy smart mobile control.",
+    "row5_traditional": "Primitive setup that does not support centralized monitoring or smart energy management."
+  },
+  "serviceDetailPage": {
+    "breadcrumbHome": "Home",
+    "breadcrumbServices": "Services",
+    "heroBadge": "View Technical Details",
+    "orderServiceBtn": "Order This Service Now",
+    "whatsappInquireBtn": "Technical WhatsApp Consultation",
+    "startingPriceLabel": "Starting Price:",
+    "pricingPolicy": "The price is discussed after reviewing the work and its details.",
+    "whyChooseTitle": "Why Do Our Clients Choose",
+    "whyChooseHighlight": "Us for This Service?",
+    "whyChooseSubtitle": "Deep field expertise and precise understanding of the needs of residential villas and commercial buildings in the Kingdom.",
+    "benefit1Title": "Immediate Field Response",
+    "benefit1Desc": "Our specialized teams are always ready to reach your location for inspection and a swift start.",
+    "benefit2Title": "Authentic Materials & Real Warranty",
+    "benefit2Desc": "We only use premium materials compliant with Saudi standards, backed by documented warranties.",
+    "benefit3Title": "Engineering Supervision & Flawless Execution",
+    "benefit3Desc": "We adhere to the highest aesthetic standards in finishing and concealing wiring using clean technologies.",
+    "relatedServicesTitle": "Related Services & Solutions",
+    "relatedServicesSubtitle": "Discover complementary services requested by our clients to fully equip their facilities."
+  },
+  "serviceComponents": {
+    "scopeIncluded": "Included in Service",
+    "scopeExcluded": "Not Included",
+    "showLess": "Show Less",
+    "showAllDetails": "Show All Details",
+    "processTitle": "How It Works",
+    "processSubtitle": "Clear and deliberate steps to ensure professional service delivery.",
+    "galleryTitle": "Project Gallery",
+    "faqTitle": "Frequently Asked Questions",
+    "faqSubtitle": "Common Questions About",
+    "faqServicePlaceholder": "Service",
+    "trustEmergency": "Emergency Service",
+    "trustPopular": "Most Requested",
+    "trustWarranty": "Custom Warranty",
+    "finalCtaReady": "Are you ready to execute",
+    "finalCtaDesc": "Our engineering team is ready to deliver with the highest quality standards. Book your appointment now.",
+    "finalCtaOrder": "Order Service Now",
+    "finalCtaWhatsapp": "Chat via WhatsApp"
+  },
+  "about": {
+    "title": "About Us | Abu Rama Integrated Solutions",
+    "desc": "Abu Rama is your premier choice for integrated technical, electrical, and home maintenance solutions. We are committed to the highest standards of quality and professionalism.",
+    "keywords": "About Us, Abu Rama, Villa Maintenance, Electrical Wiring, Technical Solutions, Electrical Engineering",
+    "hero": {
+      "badge": "Trusted Engineering Identity & Deep Field Expertise 🚀",
+      "title": "Abu Rama Integrated Solutions",
+      "subtitle": "We offer comprehensive engineering solutions combining safe electrical setups, smart technologies, and flawless execution for all maintenance and decor works, strictly following safety and quality standards."
+    },
+    "aboutCompany": {
+      "title": "About The Company",
+      "titleHighlight": "A Solid Engineering Journey",
+      "p1": "Abu Rama was founded to be the trusted engineering and technical partner in establishing, finishing, and maintaining homes and commercial projects. We started with a clear vision aimed at elevating engineering services from randomness to organized, meticulous professionalism.",
+      "p2": "We are proud to serve villa, home, and business owners, accumulating our field expertise through precise execution and meeting the toughest engineering and technical demands, ensuring a sustainable, comfortable, and safe environment for our clients."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "desc": "To be the premier and most trusted choice for clients seeking high engineering quality and integrated smart solutions in the Kingdom, setting an exemplary model in credibility and professional discipline."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "desc": "Delivering top-tier engineering and technical services based on precise planning, advanced tools, and specialized teams, ensuring a safe, sustainable environment that meets our clients' aspirations and protects their investments."
+    },
+    "philosophy": {
+      "title": "Our Engineering Philosophy",
+      "subtitle": "Our approach is rooted in scientific planning and standard specifications, not random guesswork.",
+      "items": [
+        {
+          "title": "Pre-Planning and Precision",
+          "desc": "Every step in our projects undergoes precise study for load distribution and optimal routing, avoiding later modifications and extra costs."
+        },
+        {
+          "title": "Sustainability and Flexibility",
+          "desc": "We establish highly flexible infrastructures allowing the addition of any future smart systems without the need for demolition and refinishing."
+        },
+        {
+          "title": "Transparency and Clarity",
+          "desc": "We are fully transparent with the client about all details of materials and technical specs used, providing a thorough explanation of execution steps before starting."
+        }
+      ]
+    },
+    "whyChooseUs": {
+      "title": "Why Do Clients Trust Us?",
+      "subtitle": "Professional performance that makes a real difference in every project we handle",
+      "items": [
+        {
+          "title": "Specialized & Certified Expertise",
+          "desc": "Our team includes seasoned technical and engineering experts capable of handling the most complex setups and networks with utmost professionalism and in record time."
+        },
+        {
+          "title": "Compliance with Saudi Building Code",
+          "desc": "We strictly adhere to the Saudi Building Code regulations and international safety standards in all electrical and plumbing works."
+        },
+        {
+          "title": "Punctuality and Discipline",
+          "desc": "Professional project management ensures the delivery of all phases within the agreed timelines without any delays or surprises."
+        },
+        {
+          "title": "Sustainable Strategic Relationship",
+          "desc": "Our role doesn't end with installation; we continue to provide support and maintenance services to be the client's permanent partner."
+        }
+      ]
+    },
+    "methodology": {
+      "title": "Professional Work Methodology",
+      "subtitle": "Organized and deliberate steps ensuring the highest standards of perfection",
+      "steps": [
+        {
+          "title": "Site Inspection & Study",
+          "desc": "Visiting the site, inspecting current infrastructure, accurately assessing technical needs, and listening to the client's goals."
+        },
+        {
+          "title": "Planning & Providing Solutions",
+          "desc": "Preparing a comprehensive work plan, selecting suitable standard materials, and determining the optimal execution routes."
+        },
+        {
+          "title": "Flawless Execution & Supervision",
+          "desc": "Executing work by specialized technical teams under constant supervision to ensure outputs match the highest standards."
+        },
+        {
+          "title": "Testing, Commissioning & Handover",
+          "desc": "Conducting rigorous tests for all loads, systems, and connections before final handover to guarantee operational efficiency."
+        }
+      ]
+    },
+    "quality": {
+      "title": "Our Utmost Commitment to Quality",
+      "desc": "Quality at Abu Rama is a strict daily practice, starting from choosing authentic certified materials, strictly applying the building code, and up to the final comprehensive inspection. We never compromise on the finest details to ensure stable performance and a long lifespan for all your facility's systems."
+    },
+    "safety": {
+      "title": "Safety & Security First",
+      "desc": "We place the safety of your lives and properties at the forefront of our priorities. We apply strict safety standards in insulation, grounding, and load distribution to prevent electrical short circuits and fires, providing you with a safe environment reflecting sound engineering foundation to protect your investment."
+    },
+    "team": {
+      "title": "Our Specialized & Trained Team",
+      "subtitle": "Professionals combining occupational passion with high discipline",
+      "desc": "All our projects are managed by dedicated teams technically qualified to handle the latest engineering systems and precise diagnostic equipment, with our continuous commitment to training and keeping pace with the latest finishing technologies and global smart systems."
+    },
+    "cta": {
+      "title": "Looking for a trusted partner to equip your facility?",
+      "subtitle": "Whether you are establishing your new villa or developing your commercial space, the Abu Rama team is ready to provide integrated technical solutions and flawless execution.",
+      "btn": "Contact Us to Request a Consultation or Inspection"
+    }
+  },
+  "locationPicker": {
+    "searchPlaceholder": "Search for your location...",
+    "useCurrentLocation": "Use my current location",
+    "confirmLocation": "Confirm location",
+    "selectedLocation": "Selected location",
+    "gettingLocation": "Getting your location...",
+    "permissionDenied": "Location permission was denied.",
+    "positionUnavailable": "Your location is currently unavailable.",
+    "timeout": "Getting your location took too long.",
+    "locationNotFound": "Location not found.",
+    "mapLoadError": "The map could not be loaded. You can enter the location manually.",
+    "dragToAdjust": "Drag the pin to adjust location"
+  }
+}

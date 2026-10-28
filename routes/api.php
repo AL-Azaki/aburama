@@ -1,0 +1,80 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\ServiceController;
+use App\Http\Controllers\Api\ProjectController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\AuthController;
+
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\Api\TestimonialController;
+use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\BlogController;
+
+// Deprecated fallback route
+Route::get('/user', [ProfileController::class, 'show'])->middleware('auth:sanctum');
+
+// Public API Routes (For React Frontend)
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::get('/services', [ServiceController::class, 'index']);
+Route::get('/services/{slug}', [ServiceController::class, 'show']);
+Route::get('/projects', [ProjectController::class, 'index']);
+Route::get('/projects/{slug}', [ProjectController::class, 'show']);
+Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:orders');
+Route::get('/settings', [SettingController::class, 'index']);
+Route::get('/testimonials', [TestimonialController::class, 'index']);
+Route::post('/testimonials', [TestimonialController::class, 'store']);
+Route::get('/blog', [BlogController::class, 'index']);
+Route::get('/blog/{slug}', [BlogController::class, 'show']);
+
+// Protected API Routes (For Admin Dashboard)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/settings', [SettingController::class, 'update']);
+    Route::post('/settings/upload', [SettingController::class, 'uploadMedia']);
+    
+    // Profile Management
+    Route::prefix('profile')->group(function () {
+        Route::get('/', [ProfileController::class, 'show']);
+        Route::put('/', [ProfileController::class, 'update']);
+        Route::put('/password', [ProfileController::class, 'updatePassword']);
+    });
+    
+    Route::post('/services', [ServiceController::class, 'store']);
+    Route::put('/services/{id}', [ServiceController::class, 'update']);
+    Route::patch('/services/{id}/status', [ServiceController::class, 'updateStatus']);
+    Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
+    
+    Route::get('/dashboard/stats', [\App\Http\Controllers\Api\DashboardController::class, 'index']);
+
+    Route::post('/projects', [ProjectController::class, 'store']);
+    Route::match(['post', 'put'], '/projects/{id}', [ProjectController::class, 'update']);
+    Route::delete('/projects/{id}', [ProjectController::class, 'destroy']);
+    
+    Route::get('/orders', [OrderController::class, 'index']);
+    Route::patch('/orders/{id}/status', [OrderController::class, 'updateStatus']);
+
+    Route::get('/admin/testimonials', [TestimonialController::class, 'adminIndex']);
+    Route::put('/testimonials/{id}', [TestimonialController::class, 'update']);
+    Route::patch('/testimonials/{id}/approve', [TestimonialController::class, 'toggleApprove']);
+    Route::delete('/testimonials/{id}', [TestimonialController::class, 'destroy']);
+
+    Route::post('/blog', [BlogController::class, 'store']);
+    Route::put('/blog/{id}', [BlogController::class, 'update']);
+    Route::delete('/blog/{id}', [BlogController::class, 'destroy']);
+
+    Route::get('/marketing-campaign-templates', [\App\Http\Controllers\Api\MarketingCampaignTemplateController::class, 'index']);
+    Route::post('/marketing-campaign-templates/seed', [\App\Http\Controllers\Api\MarketingCampaignTemplateController::class, 'seed']);
+    Route::post('/marketing-campaign-templates', [\App\Http\Controllers\Api\MarketingCampaignTemplateController::class, 'store']);
+    Route::put('/marketing-campaign-templates/{id}', [\App\Http\Controllers\Api\MarketingCampaignTemplateController::class, 'update']);
+    Route::delete('/marketing-campaign-templates/{id}', [\App\Http\Controllers\Api\MarketingCampaignTemplateController::class, 'destroy']);
+
+        Route::get('/cloudinary-test', function () {
+            return [
+            'enabled' => config('features.cloudinary'),
+            'url_exists' => !empty(config('services.cloudinary.url')),
+            'cloud_name' => config('services.cloudinary.cloud_name'),
+            ];        }
+        );
+});
