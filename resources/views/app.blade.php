@@ -1,4 +1,8 @@
 <!doctype html>
+@php
+    $siteUrl = rtrim(config('app.url', url('/')), '/');
+    $siteImage = $siteUrl . '/logo.png';
+@endphp
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
@@ -19,21 +23,21 @@
       content="أبو راما شركة متخصصة في الحلول التقنية والكهربائية في جدة وأبحر، وتشمل خدماتها أبحر الشمالية وأبحر الجنوبية وجميع أحياء شمال جدة. نقدم حلول المنازل الذكية (Smart Home)، تركيب كاميرات المراقبة، أنظمة السنترال، الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية للفلل والشركات والمشاريع بأعلى معايير الجودة والضمان الذهبي." />
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://rawad-almustaqbal.com" />
+    <link rel="canonical" href="{{ $siteUrl }}/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rawad-almustaqbal.com" />
+    <meta property="og:url" content="{{ $siteUrl }}/" />
     <meta property="og:title" content="أبو راما | حلول تقنية وكهربائية وصيانة في جدة وأبحر" />
     <meta property="og:description" content="أبو راما شركة متخصصة في الحلول التقنية والكهربائية في جدة وأبحر، وتشمل خدماتها أبحر الشمالية وأبحر الجنوبية وجميع أحياء شمال جدة. نقدم حلول المنازل الذكية (Smart Home)، تركيب كاميرات المراقبة، أنظمة السنترال، الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية للفلل والشركات والمشاريع بأعلى معايير الجودة والضمان الذهبي." />
-    <meta property="og:image" content="https://rawad-almustaqbal.com/logo.jpg" />
+    <meta property="og:image" content="{{ $siteImage }}" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://rawad-almustaqbal.com" />
+    <meta name="twitter:url" content="{{ $siteUrl }}/" />
     <meta property="twitter:title" content="أبو راما | حلول تقنية وكهربائية وصيانة في جدة وأبحر" />
     <meta property="twitter:description" content="أبو راما شركة متخصصة في الحلول التقنية والكهربائية في جدة وأبحر، وتشمل خدماتها أبحر الشمالية وأبحر الجنوبية وجميع أحياء شمال جدة. نقدم حلول المنازل الذكية (Smart Home)، تركيب كاميرات المراقبة، أنظمة السنترال، الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية للفلل والشركات والمشاريع بأعلى معايير الجودة والضمان الذهبي." />
-    <meta property="twitter:image" content="https://rawad-almustaqbal.com/logo.jpg" />
+    <meta name="twitter:image" content="{{ $siteImage }}" />
 
     <meta name="robots" content="index, follow" />
 

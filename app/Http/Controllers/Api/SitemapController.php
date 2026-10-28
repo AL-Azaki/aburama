@@ -33,7 +33,7 @@ class SitemapController extends Controller
 
         foreach ($staticUrls as $item) {
             $xml .= '  <url>' . "\n";
-            $xml .= '    <loc>' . $baseUrl . $item['path'] . '</loc>' . "\n";
+            $xml .= '    <loc>' . e($baseUrl . $item['path']) . '</loc>' . "\n";
             $xml .= '    <lastmod>' . date('Y-m-d') . '</lastmod>' . "\n";
             $xml .= '    <changefreq>' . $item['changefreq'] . '</changefreq>' . "\n";
             $xml .= '    <priority>' . $item['priority'] . '</priority>' . "\n";
@@ -45,7 +45,7 @@ class SitemapController extends Controller
         foreach ($services as $service) {
             $lastmod = $service->updated_at ? $service->updated_at->format('Y-m-d') : date('Y-m-d');
             $xml .= '  <url>' . "\n";
-            $xml .= '    <loc>' . $baseUrl . '/services/' . $service->id . '</loc>' . "\n";
+            $xml .= '    <loc>' . e($baseUrl . '/services/' . $service->slug) . '</loc>' . "\n";
             $xml .= '    <lastmod>' . $lastmod . '</lastmod>' . "\n";
             $xml .= '    <changefreq>weekly</changefreq>' . "\n";
             $xml .= '    <priority>0.9</priority>' . "\n";
@@ -57,7 +57,7 @@ class SitemapController extends Controller
         foreach ($projects as $project) {
             $lastmod = $project->updated_at ? $project->updated_at->format('Y-m-d') : date('Y-m-d');
             $xml .= '  <url>' . "\n";
-            $xml .= '    <loc>' . $baseUrl . '/portfolio/' . $project->id . '</loc>' . "\n";
+            $xml .= '    <loc>' . e($baseUrl . '/portfolio/' . $project->slug) . '</loc>' . "\n";
             $xml .= '    <lastmod>' . $lastmod . '</lastmod>' . "\n";
             $xml .= '    <changefreq>weekly</changefreq>' . "\n";
             $xml .= '    <priority>0.8</priority>' . "\n";

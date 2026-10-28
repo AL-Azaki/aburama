@@ -211,6 +211,14 @@ export const ServiceDetailPage: React.FC = () => {
       <Helmet>
         <title>{`${titleText} | ${isAr ? 'أبو راما - جدة وجميع مناطق المملكة' : 'Abu Rama Electric - Jeddah & All Saudi Arabia Regions'}`}</title>
         <meta name="description" content={descText} />
+        <link rel="canonical" href={window.location.href.split('?')[0]} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={window.location.href.split('?')[0]} />
+        <meta property="og:title" content={`${titleText} | ${isAr ? 'أبو راما' : 'Abu Rama Electric'}`} />
+        <meta property="og:description" content={descText} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${titleText} | ${isAr ? 'أبو راما' : 'Abu Rama Electric'}`} />
+        <meta name="twitter:description" content={descText} />
         <meta
           name="keywords"
           content={`${titleText}, ${isAr ? 'جدة, جميع مناطق المملكة, جميع مناطق المملكة, أبو راما, مقاولات جدة, صيانة منازل جميع مناطق المملكة' : 'Jeddah, All Saudi Arabia Regions, All Saudi Arabia Regions, Abu Rama Electric, Contracting Jeddah'}`}
