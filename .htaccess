@@ -3,11 +3,11 @@
 
     RewriteEngine On
 
-    RewriteRule ^(build|icons|images|uploads)(/.*)?$ public/$1$2 [L]
+    RewriteRule ^(build|icons|images|uploads|storage)(/.*)?$ public/$1$2 [L]
     RewriteRule ^(favicon\.ico|favicon\.svg|logo\.png)$ public/$1 [L]
 
     RewriteRule ^(?:\.env|composer\.(?:json|lock)|package(?:-lock)?\.json|artisan)(?:/|$) - [F,L]
-    RewriteRule ^(?:app|bootstrap|config|database|public|resources|routes|storage|tests|vendor)(?:/|$) - [F,L]
+    RewriteRule ^(?:app|bootstrap|config|database|public|resources|routes|tests|vendor)(?:/|$) - [F,L]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
