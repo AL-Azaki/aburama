@@ -27,7 +27,7 @@ export function usePWAInstall() {
     if (!canShowInstallBanner()) return
     if (isStandalone()) return
 
-    if (isIOS() || isAndroid()) {
+    if (isIOS()) {
       setVisible(true)
       return
     }
@@ -51,8 +51,8 @@ export function usePWAInstall() {
       setVisible(true)
     }
 
-    // Show the iOS instructions on the first visit and keep Android
-    // responsive to the native prompt event when the browser exposes it.
+    // iOS uses the system share sheet; Android and Windows use the native
+    // beforeinstallprompt event and must never show a non-functional button.
     let timer = window.setTimeout(showBanner, 1200)
 
     const scrollHandler = () => {

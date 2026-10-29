@@ -8,6 +8,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/build/manifest.webmanifest" />
+    <meta name="theme-color" content="#f59e0b" />
     <meta name="google-site-verification" content="fLHAWbsUOrXd5_F-XR7bAlMJgVQNUEW4U__4XN-kKqQ" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">

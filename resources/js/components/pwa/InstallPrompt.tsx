@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, Share2, Smartphone, X, Settings2 } from 'lucide-react'
+import { Download, Share2, Smartphone, X } from 'lucide-react'
 import { usePWAInstall } from '../../hooks/usePWAInstall'
 
 export default function InstallPrompt() {
-  const { visible, ios, android, canInstall, install, dismiss } = usePWAInstall()
+  const { visible, ios, canInstall, install, dismiss } = usePWAInstall()
   const openIOSShare = async () => {
     if (typeof navigator.share !== 'function') return
 
@@ -108,15 +108,7 @@ export default function InstallPrompt() {
                   <Download size={18} />
                     تثبيت الآن
                 </button>
-              ) : (
-                <div className="mt-6 rounded-xl bg-slate-800 p-4 text-sm leading-7 text-slate-300">
-                  <div className="mb-2 flex items-center gap-2 font-semibold text-white">
-                    <Settings2 size={18} />
-                    {android ? 'التثبيت من قائمة Chrome' : 'التثبيت من قائمة المتصفح'}
-                  </div>
-                  <p>{android ? 'افتح قائمة ⋮ في Chrome ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».' : 'افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».'}</p>
-                </div>
-              )}
+              ) : null}
 
               <button
                 onClick={dismiss}

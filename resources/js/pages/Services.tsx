@@ -16,7 +16,6 @@ const iconMap: Record<string, React.ReactNode> = {
   'PenTool': <PenTool className="w-10 h-10 text-emerald-500" aria-hidden="true" />
 };
 
-const colorMap = ['bg-amber-50 dark:bg-amber-900/30', 'bg-blue-50 dark:bg-blue-900/30', 'bg-red-50 dark:bg-red-900/30', 'bg-cyan-50 dark:bg-cyan-900/30', 'bg-purple-50 dark:bg-purple-900/30', 'bg-emerald-50 dark:bg-emerald-900/30'];
 const borderMap = ['group-hover:border-amber-500', 'group-hover:border-blue-500', 'group-hover:border-red-500', 'group-hover:border-cyan-500', 'group-hover:border-purple-500', 'group-hover:border-emerald-500'];
 
 interface ServiceType {
@@ -87,7 +86,7 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
 
   return (
     <div 
-      className={`group bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-transparent ${borderMap[index % borderMap.length]} flex flex-col h-full`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-2 hover:border-amber-300 hover:shadow-[0_24px_60px_-28px_rgba(15,23,42,0.45)] dark:border-slate-700 dark:bg-slate-900 ${borderMap[index % borderMap.length]}`}
       onMouseEnter={() => setIsActive(true)}
       onMouseLeave={() => setIsActive(false)}
       onFocus={() => setIsActive(true)}
@@ -97,7 +96,7 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
       onTouchEnd={() => setTouchStart(null)}
     >
       <Link to={`/services/${service.slug}`} className="block">
-        <div dir={isAr ? "rtl" : "ltr"} className={`w-full h-48 rounded-2xl overflow-hidden mb-6 group-hover:shadow-lg transition-all duration-300 relative ${colorMap[index % colorMap.length]}`}>
+        <div dir={isAr ? "rtl" : "ltr"} className={`relative mb-6 aspect-[1.18] w-full overflow-hidden bg-slate-100 transition-all duration-300 group-hover:shadow-lg dark:bg-slate-800`}>
           {totalImages > 0 ? (
             <div 
               className="flex w-full h-full transition-transform duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)]"
@@ -108,7 +107,7 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
                   <img 
                     src={img.url || img.image_path}
                     alt={`${service.title} - صورة ${i + 1}`}
-                    className="w-full h-full object-contain"
+                    className="relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
               ))}
@@ -136,19 +135,19 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
             </>
           )}
         </div>
-        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-amber-500 transition-colors">{service.title}</h3>
+        <h3 className="mb-3 text-2xl font-black tracking-tight text-slate-950 transition-colors group-hover:text-amber-500 dark:text-white">{service.title}</h3>
       </Link>
       <div className="flex flex-wrap gap-2 mb-4">
         {service.category && (
-          <span className="inline-block bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-sm font-semibold px-3 py-1 rounded-full w-fit">
+          <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-bold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
             {service.category}
           </span>
         )}
       </div>
-      <p className="text-gray-600 dark:text-gray-400 mb-8 flex-grow leading-relaxed">
+      <p className="mb-8 flex-grow leading-7 text-slate-600 dark:text-slate-400">
         {service.description}
       </p>
-      <div className="mt-auto pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between gap-4">
+      <div className="mt-auto flex items-center justify-between gap-4 border-t border-slate-100 pt-4 dark:border-slate-800">
         <Link 
           to={`/services/${service.slug}`}
           className="inline-flex items-center text-sm font-bold text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
@@ -189,7 +188,7 @@ export default function Services() {
   }, []);
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900 py-16 min-h-screen transition-colors duration-300">
+    <div className="min-h-screen bg-slate-50 py-20 transition-colors duration-300 dark:bg-slate-950">
       <Helmet>
         <title>{t('nav.services')} | {settings?.siteName || t('home.title')}</title>
         <meta name="description" content={settings?.siteDescription || t('home.subtitle')} />
@@ -202,17 +201,20 @@ export default function Services() {
       </Helmet>
       <div className="container mx-auto px-4">
         {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <div className="mb-5 inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-400">
+            خدمات مختارة لاحتياجك
+          </div>
+          <h1 className="mb-6 text-4xl font-black tracking-tight text-slate-950 dark:text-white md:text-6xl">
             {t('services.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">{t('services.titleHighlight')}</span>
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p className="text-lg leading-8 text-slate-600 dark:text-slate-400">
             {t('services.subtitle')}
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {loading ? (
             // Skeleton State
             [...Array(6)].map((_, i) => (
@@ -258,4 +260,3 @@ export default function Services() {
     </div>
   );
 }
-
