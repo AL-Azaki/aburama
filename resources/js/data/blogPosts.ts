@@ -255,7 +255,7 @@ We deploy ceiling-mounted Enterprise Mesh APs hardwired back to the central rack
 ## 3. أهمية اختبار الضغط المائي (Hydrostatic Pressure Testing)
 
 لا يمكن اعتماد أي شبكة سباكة أو إغلاق الجدران عليها إلا بعد إخضاعها لاختبار الضغط الهندسي. يقوم مهندسونا بضغط شبكة المياه بواسطة مضخة اختبار متخصصة عند ضغط يصل إلى **15 بار (أو ضعف ضغط التشغيل العادي)** وتركها لمدة 24 ساعة بمراقبة عداد القياس المعتمد.
-إذا ثبت ثبات المؤشر وعدم انخفاض الضغط نهائياً، يتم إصدار شهادة الضمان الهندسي المعتمدة التي تصل إلى 25 عاماً على التأسيس.`,
+إذا ثبت ثبات المؤشر وعدم انخفاض الضغط، يتم توثيق نتيجة الاختبار وإرفاقها بملف المشروع، مع توضيح أي نطاق متابعة متفق عليه في العرض.`,
       en: `## The Hidden Nightmare of Concealed Plumbing Leaks
 
 Undetected plumbing pipe leaks hidden within walls and under marble floorings represent a catastrophic threat to structural reinforced concrete, causing rebar corrosion, mold, and destruction of gypsum interiors.
@@ -347,4 +347,3 @@ export function getBlogPostBySlug(slugOrId: string): BlogPostItem | undefined {
     (item) => item.slug.toLowerCase() === normalized || String(item.id) === normalized
   );
 }
-

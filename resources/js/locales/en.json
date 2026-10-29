@@ -9,20 +9,20 @@
   },
   "trust": {
     "response": "⚡ Fast response for all your facility emergencies",
-    "secure": "🔒 Total safety and real warranties on all installations"
+    "secure": "🔒 Considered safety and organized delivery at every stage"
   },
   "home": {
     "badge": "🛡️ Trusted engineering solutions in Jeddah",
     "title": "Abu Rama",
     "titleHighlight": "Electrical, Technical & Smart Living",
-    "subtitle": "We install and maintain electrical systems, networks and smart homes for villas and businesses across Jeddah, from North and South Obhur to Al Shati, Al Muhammadiyah and Al Marjan. Clear assessment, organized delivery and documented warranty.",
+    "subtitle": "We install and maintain electrical systems, networks and smart homes for villas and businesses across Jeddah, from North and South Obhur to Al Shati, Al Muhammadiyah and Al Marjan. Clear assessment, organized delivery and written scope before work begins.",
     "cta": "Request Service Now",
     "explore": "Explore Services",
     "features": {
       "f1Title": "Professional Execution",
       "f1Desc": "A specialized technical team equipped with the latest tools to ensure the highest quality and safety standards.",
-      "f2Title": "Service Guarantee",
-      "f2Desc": "We provide a real and binding warranty on all our installation and maintenance work to protect your investment.",
+      "f2Title": "Clear Scope of Work",
+      "f2Desc": "We explain the materials, steps and expected cost before execution, with direct follow-up after handover.",
       "f3Title": "Fast Response",
       "f3Desc": "We value your time, so we commit to arriving on schedule and completing the work accurately and quickly."
     },
@@ -32,7 +32,7 @@
     "detailedServices": {
       "title": "Comprehensive Services for",
       "titleHighlight": "Homes & Projects",
-      "desc": "We offer a complete package of technical and engineering services covering all your residential and commercial needs, ensuring the highest quality standards and strict compliance with the Saudi Building Code for lasting sustainability.",
+      "desc": "We offer a complete package of technical and engineering services for villas and businesses, with suitable material choices and relevant safety and technical practices.",
       "cats": {
         "electrical": {
           "title": "Electrical Installation & Maintenance",
@@ -66,8 +66,8 @@
     },
     "howWeWork": {
       "subtitle": "A CLEAR SERVICE EXPERIENCE",
-      "title": "From your first message to handover",
-      "desc": "We save you time with a practical process: understand the need, inspect the site, then deliver the right solution with a clear schedule and documented warranty.",
+      "title": "From your first message to completion",
+      "desc": "We save you time with a practical process: understand the need, inspect the site, then deliver the right solution with a clear schedule and written scope.",
       "steps": {
         "s1": {
           "title": "Send the details",
@@ -82,8 +82,8 @@
           "desc": "An organized team, suitable materials and clear updates through completion."
         },
         "s4": {
-          "title": "Handover with confidence",
-          "desc": "Final checks, an organized handover, documented warranty and after-service support."
+          "title": "Clear handover",
+          "desc": "Final checks, an organized handover, an explanation of the work and optional follow-up when needed."
         }
       }
     },
@@ -332,18 +332,18 @@
     "badge": "Frequently Asked Questions 💡",
     "title": "Clear Answers to All Your",
     "titleHighlight": "Technical & Engineering Inquiries",
-    "subtitle": "At Abu Rama, we believe in absolute transparency. Here are detailed answers to the most common questions about our foundation, installation, and maintenance services.",
+    "subtitle": "At Abu Rama, we believe in clarity. Here are practical answers to common questions about our foundation, installation, and maintenance services.",
     "pricing": {
       "q": "How is the pricing determined for installation and maintenance services at Abu Rama?",
       "a": "We rely on a transparent pricing system based on accurate on-site inspection and project scope. We provide a detailed technical quotation outlining material costs and execution costs before starting any work, with no hidden fees."
     },
     "golden_warranty": {
-      "q": "What is the Golden Warranty and what does it cover?",
-      "a": "The Golden Warranty is our full commitment to the quality of our work for up to 2 years on installations. It covers all foundations and connections executed by our team, ensuring your peace of mind and facility stability."
+      "q": "How do you follow up after handover?",
+      "a": "We explain what was completed and share suitable operating and care guidance. If you later need maintenance or a modification, our team can review the request and provide a separate quotation based on the case."
     },
     "installation_All Saudi Arabia Regions": {
       "q": "How long does response and execution take for maintenance and installation projects?",
-      "a": "We strive to respond to emergency and inspection requests as quickly as possible. The duration for executing projects and installations is precisely defined in a binding schedule tailored to the size of the villa or facility, ensuring on-time delivery."
+      "a": "We aim to respond to emergency and inspection requests according to team availability. Project and installation durations are outlined in the quotation based on the villa or facility size and agreed scope."
     },
     "safety_standards": {
       "q": "What safety and quality standards do you follow for electrical wiring and networks?",
@@ -383,9 +383,9 @@
     "row3_title": "Long-Term ROI",
     "row3_modern": "An investment that prolongs property life, saves energy, and eliminates recurring maintenance costs.",
     "row3_traditional": "Initial cost seems slightly cheaper but drains money in continuous maintenance and damage repairs.",
-    "row4_title": "Warranty & Reliability",
-    "row4_modern": "A real, comprehensive warranty on installations and connections with a fast-responding specialized maintenance team.",
-    "row4_traditional": "Verbal non-binding guarantees and delays in responding during emergencies.",
+    "row4_title": "Clear Handover & Follow-up",
+    "row4_modern": "A clear scope of work and organized handover, with maintenance or modification available when needed.",
+    "row4_traditional": "Unclear agreements and difficulty knowing what was completed or requires follow-up.",
     "row5_title": "Control & Technology",
     "row5_modern": "Infrastructure supporting modern surveillance systems and easy smart mobile control.",
     "row5_traditional": "Primitive setup that does not support centralized monitoring or smart energy management."
@@ -403,8 +403,8 @@
     "whyChooseSubtitle": "Deep field expertise and precise understanding of the needs of residential villas and commercial buildings in the Kingdom.",
     "benefit1Title": "Immediate Field Response",
     "benefit1Desc": "Our specialized teams are always ready to reach your location for inspection and a swift start.",
-    "benefit2Title": "Authentic Materials & Real Warranty",
-    "benefit2Desc": "We only use premium materials compliant with Saudi standards, backed by documented warranties.",
+    "benefit2Title": "Suitable Materials & Clear Documentation",
+    "benefit2Desc": "We recommend materials suited to the project and explain the scope and details before execution.",
     "benefit3Title": "Engineering Supervision & Flawless Execution",
     "benefit3Desc": "We adhere to the highest aesthetic standards in finishing and concealing wiring using clean technologies.",
     "relatedServicesTitle": "Related Services & Solutions",

@@ -442,7 +442,7 @@ export default function BlogArticleDetail() {
 
               <p className="text-gray-300 text-sm leading-relaxed mb-6">
                 {isAr
-                  ? 'مهندسو وفنيو أبو راما مجهزون بأحدث أجهزة الفحص المعتمدة للنزول الميداني الفوري في جدة وجميع مناطق المملكة بضمان هندسي كامل.'
+                  ? 'مهندسو وفنيو أبو راما مجهزون بأجهزة فحص مناسبة للمعاينة الميدانية في جدة حسب نطاق الخدمة.'
                   : 'Our certified engineers provide comprehensive diagnostic audits and permanent execution complying with Saudi Building Codes across Jeddah.'}
               </p>
 
@@ -487,10 +487,10 @@ export default function BlogArticleDetail() {
                 <ShieldCheck className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-sm text-gray-900 dark:text-white">
-                    {isAr ? 'ضمان هندسي معتمد' : 'Certified Engineering Warranty'}
+                    {isAr ? 'فحص وتوثيق فني' : 'Technical Review & Documentation'}
                   </h4>
                   <p className="text-xs text-gray-600 dark:text-gray-400">
-                    {isAr ? 'جميع أعمالنا مطابقة للكود السعودي (SBC) ومشفوعة بضمانات كتابية.' : 'All executions comply with Saudi Building Code (SBC) with written guarantees.'}
+                    {isAr ? 'نوضح نطاق العمل والمواد والخطوات في العرض، مع مراعاة المتطلبات الفنية والكود السعودي (SBC) حسب طبيعة المشروع.' : 'We clarify the scope, materials, and steps in the quotation while considering technical requirements and the Saudi Building Code (SBC) as applicable.'}
                   </p>
                 </div>
               </div>
@@ -573,4 +573,3 @@ export default function BlogArticleDetail() {
     </div>
   );
 }
-

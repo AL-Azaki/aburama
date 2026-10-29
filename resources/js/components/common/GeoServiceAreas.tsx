@@ -21,7 +21,7 @@ export default function GeoServiceAreas() {
         <p className="text-gray-400 text-xs mt-2 leading-relaxed">
           {isEn
             ? 'Fast on-site technical support and installation services across Jeddah and All Saudi Arabia Regions districts.'
-            : 'خدمات الدعم الفني الميداني والتأسيس الفوري تغطي كافة أحياء جدة وجميع مناطق المملكة على مدار الساعة بضمان جودة معتمد.'}
+            : 'خدمات الدعم الفني الميداني والتأسيس تغطي أحياء جدة حسب نطاق الخدمة ومواعيد الفريق، مع اهتمام واضح بجودة التنفيذ.'}
         </p>
       </div>
 
@@ -56,4 +56,3 @@ export default function GeoServiceAreas() {
     </section>
   );
 }
-

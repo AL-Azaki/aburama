@@ -22,7 +22,7 @@ export const ServiceProcess: React.FC<ServiceProcessProps> = ({ processSteps, cl
             {t('serviceComponents.processTitle', 'آلية العمل')}
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            {t('serviceComponents.processSubtitle', 'خطوات واضحة ومدروسة لضمان تقديم خدمة احترافية تلبي توقعاتك.')}
+            {t('serviceComponents.processSubtitle', 'خطوات واضحة ومدروسة لتقديم خدمة احترافية تلبي احتياجك.')}
           </p>
         </div>
 

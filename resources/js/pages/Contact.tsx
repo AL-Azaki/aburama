@@ -114,7 +114,7 @@ export default function Contact() {
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 mb-4 border border-amber-200 dark:border-amber-800/50 shadow-sm">
-            ⚡ {isAr ? 'خدمة سريعة ومضمونة' : 'Fast & Guaranteed Service'}
+            ⚡ {isAr ? 'استجابة واضحة وخدمة منظمة' : 'Clear Response & Organised Service'}
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight leading-tight">
             {t('contact.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600">{t('contact.titleHighlight')}</span> {t('contact.titleAfter')}
@@ -145,8 +145,8 @@ export default function Contact() {
 
                     <div className="bg-white/60 dark:bg-black/20 backdrop-blur-sm p-5 rounded-2xl mt-6 border border-white/50 dark:border-white/5 shadow-sm text-center">
                       <p className="text-base text-gray-800 dark:text-gray-300">
-                        نحن نقدر ثقتك الغالية بنا، ونعدك بتقديم خدمة <strong className="text-amber-600 dark:text-amber-400">احترافية ومضمونة ترضيك 100%</strong>.<br />
-                        <span className="inline-block mt-2 font-bold text-green-700 dark:text-green-400">لا داعي للبحث بعيداً.. الحل المضمون صار بين أيدينا! 🛠️✨</span>
+                        نحن نقدر ثقتك الغالية بنا، ونعمل على تقديم خدمة <strong className="text-amber-600 dark:text-amber-400">احترافية وواضحة التفاصيل</strong>.<br />
+                        <span className="inline-block mt-2 font-bold text-green-700 dark:text-green-400">سنراجع طلبك ونقترح الخطوة المناسبة حسب الحالة. 🛠️</span>
                       </p>
                     </div>
                   </div>
@@ -351,4 +351,3 @@ export default function Contact() {
     </div>
   );
 }
-

@@ -1,16 +1,32 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, ShieldUser, Moon, Sun, Globe } from 'lucide-react';
+import { Menu, X, ShieldUser, Moon, Sun, Globe, MessageCircle, ChevronLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import BrandIdentity from './common/BrandIdentity';
+import { useLocation } from 'react-router-dom';
 
 export default function Header() {
   const { t, i18n } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
   
   // Use centralized theme and language toggles to ensure persistence
   const { theme, toggleTheme, toggleLanguage } = useTheme();
+  const isAr = i18n.language === 'ar';
+  const closeMenu = () => setIsMenuOpen(false);
+  const isActive = (path: string) => location.pathname === path;
+
+  useEffect(() => {
+    closeMenu();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
 
   return (
     <header className="bg-background dark:bg-gray-900 shadow-sm sticky top-0 z-50 transition-colors duration-300 border-b border-gray-200/50 dark:border-gray-800">
@@ -61,46 +77,59 @@ export default function Header() {
           </Link>
 
           {/* Hamburger Menu Icon */}
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2 text-gray-600 dark:text-gray-300" aria-label="Toggle Menu">
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:border-amber-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen}>
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation Dropdown */}
-      <div className={`md:hidden absolute top-full left-0 w-full bg-background dark:bg-gray-900 shadow-xl transition-all duration-300 origin-top overflow-hidden ${isMenuOpen ? 'max-h-[550px] border-t dark:border-gray-800' : 'max-h-0'}`}>
-        <nav className="flex flex-col p-4 gap-2 text-text dark:text-gray-300 font-semibold">
-          <Link to="/" onClick={() => setIsMenuOpen(false)} className="hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">{t('nav.home')}</Link>
-          <Link to="/services" onClick={() => setIsMenuOpen(false)} className="hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">{t('nav.services')}</Link>
-          <Link to="/portfolio" onClick={() => setIsMenuOpen(false)} className="hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">{t('nav.portfolio')}</Link>
-          <Link to="/about" onClick={() => setIsMenuOpen(false)} className="hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">{t('nav.about')}</Link>
-          <Link to="/blog" onClick={() => setIsMenuOpen(false)} className="hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">{i18n.language === 'ar' ? 'المدونة' : 'Blog'}</Link>
-          <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">{t('nav.contact')}</Link>
-          
-          <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-800">
+      <div className={`fixed inset-0 z-40 md:hidden ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isMenuOpen}>
+        <button type="button" onClick={closeMenu} className={`absolute inset-0 h-full w-full bg-slate-950/45 backdrop-blur-sm transition-opacity duration-300 ${isMenuOpen ? 'opacity-100' : 'opacity-0'}`} aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'} />
+        <aside className={`absolute bottom-0 top-0 ${isAr ? 'right-0' : 'left-0'} flex w-[min(88vw,390px)] flex-col bg-white shadow-2xl transition-transform duration-300 dark:bg-slate-950 ${isMenuOpen ? 'translate-x-0' : (isAr ? 'translate-x-full' : '-translate-x-full')}`} aria-label={isAr ? 'القائمة الرئيسية' : 'Main navigation'}>
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-5 dark:border-slate-800">
+            <BrandIdentity />
+            <button type="button" onClick={closeMenu} className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition hover:bg-amber-50 hover:text-amber-600 dark:bg-slate-900 dark:text-slate-300" aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'}>
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-4 text-text dark:text-gray-300 font-semibold">
+            {[
+              ['/', t('nav.home')],
+              ['/services', t('nav.services')],
+              ['/portfolio', t('nav.portfolio')],
+              ['/about', t('nav.about')],
+              ['/blog', isAr ? 'المدونة' : 'Blog'],
+              ['/contact', t('nav.contact')],
+            ].map(([path, label]) => (
+              <Link key={path} to={path} onClick={closeMenu} className={`flex items-center justify-between rounded-2xl px-4 py-4 transition ${isActive(path) ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400' : 'hover:bg-slate-50 dark:hover:bg-slate-900'}`}>
+                <span>{label}</span>
+                <ChevronLeft className={`h-5 w-5 ${isAr ? '' : 'rotate-180'}`} />
+              </Link>
+            ))}
+          <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
             <button 
-              onClick={() => { toggleLanguage(); setIsMenuOpen(false); }} 
-              className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-amber-600 dark:hover:text-amber-500 rounded-full transition-all duration-300"
+              onClick={() => { toggleLanguage(); closeMenu(); }} 
+              className="flex w-full items-center justify-between rounded-2xl px-4 py-4 text-sm font-bold text-gray-700 transition hover:bg-slate-50 hover:text-amber-600 dark:text-gray-200 dark:hover:bg-slate-900"
             >
               <Globe className="w-5 h-5" />
               <span className="uppercase">{i18n.language === 'ar' ? 'English' : 'عربي'}</span>
             </button>
-            <button onClick={() => { toggleTheme(); setIsMenuOpen(false); }} className="flex items-center gap-2 p-2 text-text dark:text-gray-300 hover:text-accent transition-colors">
+            <button onClick={() => { toggleTheme(); closeMenu(); }} className="flex w-full items-center justify-between rounded-2xl px-4 py-4 text-text transition hover:bg-slate-50 hover:text-accent dark:text-gray-300 dark:hover:bg-slate-900">
               {theme === 'dark' ? <span className="flex items-center gap-2"><Sun className="w-5 h-5" /> {i18n.language === 'ar' ? 'وضع نهاري' : 'Light Mode'}</span> : <span className="flex items-center gap-2"><Moon className="w-5 h-5" /> {i18n.language === 'ar' ? 'وضع ليلي' : 'Dark Mode'}</span>}
             </button>
           </div>
-
-          <Link to="/admin/dashboard" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2 text-text dark:text-gray-300 hover:text-accent p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors mt-2">
+          <Link to="/admin/dashboard" onClick={closeMenu} className="mt-2 flex items-center gap-2 rounded-2xl px-4 py-3 text-sm text-text transition hover:bg-slate-50 hover:text-accent dark:text-gray-300 dark:hover:bg-slate-900">
             <ShieldUser className="w-5 h-5" />
             <span>{i18n.language === 'ar' ? 'لوحة التحكم (Admin)' : 'Admin Dashboard'}</span>
           </Link>
-          
-          <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="bg-accent text-primary px-5 py-3.5 rounded-xl font-bold text-center mt-4 hover:bg-accent/90 transition-all shadow-lg hover:shadow-accent/30 border border-transparent flex items-center justify-center gap-2">
-            {t('nav.requestService')}
+          <Link to="/contact" onClick={closeMenu} className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-4 text-center font-bold text-white shadow-xl transition hover:bg-amber-500 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400">
+            <MessageCircle className="h-5 w-5" />
+            {isAr ? 'تحدث معنا عبر واتساب' : 'Chat with us on WhatsApp'}
           </Link>
-        </nav>
+          </nav>
+        </aside>
       </div>
     </header>
   );
 }
-

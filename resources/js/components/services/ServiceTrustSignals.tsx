@@ -45,7 +45,7 @@ export const ServiceTrustSignals: React.FC<ServiceTrustSignalsProps> = ({
       {flags?.hasSpecificWarranty && (
         <div className="flex items-center gap-2 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 rounded-lg border border-blue-100 dark:border-blue-900/50">
           <ShieldCheck className="w-5 h-5 flex-shrink-0" />
-          <span className="font-semibold text-sm">ضمان مخصص</span>
+          <span className="font-semibold text-sm">متابعة بعد التنفيذ</span>
         </div>
       )}
 
