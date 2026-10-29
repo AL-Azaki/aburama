@@ -4,6 +4,21 @@ import { usePWAInstall } from '../../hooks/usePWAInstall'
 
 export default function InstallPrompt() {
   const { visible, ios, android, canInstall, install, dismiss } = usePWAInstall()
+  const openIOSShare = async () => {
+    if (typeof navigator.share !== 'function') return
+
+    try {
+      await navigator.share({
+        title: 'أبو راما',
+        text: 'تثبيت تطبيق أبو راما',
+        url: window.location.href,
+      })
+    } catch (error) {
+      if ((error as DOMException).name !== 'AbortError') {
+        console.error('Unable to open the iOS share sheet:', error)
+      }
+    }
+  }
 
   return (
     <AnimatePresence>
@@ -74,6 +89,16 @@ export default function InstallPrompt() {
                     <li>اضغط "إضافة" لإكمال تثبيت التطبيق.</li>
                   </ol>
 
+                  {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+                    <button
+                      type="button"
+                      onClick={openIOSShare}
+                      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-slate-950 transition hover:bg-amber-400"
+                    >
+                      <Share2 size={18} />
+                      فتح قائمة المشاركة
+                    </button>
+                  )}
                 </div>
               ) : canInstall ? (
                 <button
