@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { useSettings } from '../contexts/SettingsContext';
 import api, { ApiClient } from '../lib/api';
 
 import { HeroSection } from '../components/sections/home/HeroSection';
@@ -16,7 +15,6 @@ import { FAQSection } from '../components/sections/home/FAQSection';
 
 export default function Home() {
   const { t } = useTranslation();
-  const { settings } = useSettings();
   
   // Projects State
   const [projects, setProjects] = useState<ProjectType[]>(() => {
@@ -66,25 +64,24 @@ export default function Home() {
     <div className="flex flex-col min-h-screen dark:bg-gray-900 transition-colors duration-300">
       <Helmet>
         <title>
-          {settings?.siteName || 'أبو راما'} | حلول تقنية وكهربائية وصيانة في جدة وجميع مناطق المملكة
+          {t('home.title')} | كهرباء وشبكات ومنازل ذكية في جدة | أبو راما
         </title>
         <meta
           name="description"
           content={
-            settings?.siteDescription ||
-            "شركة أبو راما المتكاملة في جدة وجميع مناطق المملكة، مع تغطية مباشرة لجميع مناطق المملكة وجميع مناطق المملكة. متخصصون في تأسيس المنازل الذكية، وتركيب كاميرات المراقبة، وأنظمة السنترال، وتمديد الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية بأعلى معايير الجودة والضمان."
+            "أبو راما لتنفيذ وصيانة الأعمال الكهربائية والشبكات والمنازل الذكية في جدة. نخدم أبحر الشمالية والجنوبية، الشاطئ، المحمدية، المرجان وأحياء شمال جدة بمعاينة واضحة وتنفيذ منظم وضمان موثق."
           }
         />
         <meta
           name="keywords"
           content={t(
             'home.keywords',
-            'أبو راما, حلول تقنية جدة, حلول تقنية جميع مناطق المملكة, جميع مناطق المملكة, جميع مناطق المملكة, جميع مناطق المملكة, سمارت هوم جدة, كاميرات مراقبة جميع مناطق المملكة, شبكات جميع مناطق المملكة, كهربائي جدة'
+            'أبو راما جدة, كهربائي جدة, تأسيس كهرباء فلل جدة, شبكات وألياف ضوئية جدة, منزل ذكي جدة, كاميرات مراقبة جدة, كهربائي أبحر الشمالية, كهربائي أبحر الجنوبية, كهربائي الشاطئ, كهربائي المحمدية'
           )}
         />
         <link rel="canonical" href={`${window.location.origin}/`} />
-        <meta property="og:title" content={`${settings?.siteName || 'أبو راما'} | حلول تقنية وكهربائية وصيانة في جدة وجميع مناطق المملكة`} />
-        <meta property="og:description" content={settings?.siteDescription || " أبو راما المتكاملة في جدة وجميع مناطق المملكة."} />
+        <meta property="og:title" content="أبو راما | كهرباء وشبكات ومنازل ذكية في جدة" />
+        <meta property="og:description" content="حلول كهربائية وتقنية للمنازل والمنشآت في جدة، من أبحر إلى الشاطئ والمحمدية والمرجان." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${window.location.origin}/`} />
         <meta name="twitter:card" content="summary_large_image" />
@@ -117,4 +114,3 @@ export default function Home() {
     </div>
   );
 }
-

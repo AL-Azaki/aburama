@@ -15,12 +15,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Primary Meta Tags -->
-    <title>أبو راما | حلول تقنية وكهربائية وصيانة في جدة وأبحر</title>
+    <title>أبو راما | كهرباء وشبكات ومنازل ذكية في جدة</title>
     
     <meta name="title" content="أبو راما | حلول تقنية وكهربائية وصيانة في جدة وأبحر" />
     
     <meta name="description"
-      content="أبو راما شركة متخصصة في الحلول التقنية والكهربائية في جدة وأبحر، وتشمل خدماتها أبحر الشمالية وأبحر الجنوبية وجميع أحياء شمال جدة. نقدم حلول المنازل الذكية (Smart Home)، تركيب كاميرات المراقبة، أنظمة السنترال، الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية للفلل والشركات والمشاريع بأعلى معايير الجودة والضمان الذهبي." />
+      content="أبو راما لتنفيذ وصيانة الأعمال الكهربائية والشبكات والمنازل الذكية في جدة، من أبحر الشمالية والجنوبية إلى الشاطئ والمحمدية والمرجان، بمعاينة واضحة وتنفيذ منظم وضمان موثق." />
 
     <!-- Canonical -->
     <link rel="canonical" href="{{ $siteUrl }}/" />
@@ -28,15 +28,15 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ $siteUrl }}/" />
-    <meta property="og:title" content="أبو راما | حلول تقنية وكهربائية وصيانة في جدة وأبحر" />
-    <meta property="og:description" content="أبو راما شركة متخصصة في الحلول التقنية والكهربائية في جدة وأبحر، وتشمل خدماتها أبحر الشمالية وأبحر الجنوبية وجميع أحياء شمال جدة. نقدم حلول المنازل الذكية (Smart Home)، تركيب كاميرات المراقبة، أنظمة السنترال، الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية للفلل والشركات والمشاريع بأعلى معايير الجودة والضمان الذهبي." />
+    <meta property="og:title" content="أبو راما | كهرباء وشبكات ومنازل ذكية في جدة" />
+    <meta property="og:description" content="حلول كهربائية وتقنية للمنازل والمنشآت في جدة، من أبحر إلى الشاطئ والمحمدية والمرجان." />
     <meta property="og:image" content="{{ $siteImage }}" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="{{ $siteUrl }}/" />
-    <meta property="twitter:title" content="أبو راما | حلول تقنية وكهربائية وصيانة في جدة وأبحر" />
-    <meta property="twitter:description" content="أبو راما شركة متخصصة في الحلول التقنية والكهربائية في جدة وأبحر، وتشمل خدماتها أبحر الشمالية وأبحر الجنوبية وجميع أحياء شمال جدة. نقدم حلول المنازل الذكية (Smart Home)، تركيب كاميرات المراقبة، أنظمة السنترال، الشبكات والألياف الضوئية، والصيانة الكهربائية والتقنية للفلل والشركات والمشاريع بأعلى معايير الجودة والضمان الذهبي." />
+    <meta property="twitter:title" content="أبو راما | كهرباء وشبكات ومنازل ذكية في جدة" />
+    <meta property="twitter:description" content="حلول كهربائية وتقنية للمنازل والمنشآت في جدة، من أبحر إلى الشاطئ والمحمدية والمرجان." />
     <meta name="twitter:image" content="{{ $siteImage }}" />
 
     <meta name="robots" content="index, follow" />

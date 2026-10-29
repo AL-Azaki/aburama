@@ -23,8 +23,8 @@ export default function PublicLayout() {
   const schemaData = {
     "@context": "https://schema.org",
     "@type": ["HomeAndConstructionBusiness", "Electrician"],
-    "name": settings?.siteName || (i18n.language === 'ar' ? "أبو راما" : "Abu Rama"),
-    "description": settings?.siteDescription || t('home.subtitle'),
+    "name": i18n.language === 'ar' ? "أبو راما" : "Abu Rama",
+    "description": t('home.subtitle'),
     "url": typeof window !== 'undefined' ? window.location.origin : "https://aburama.com",
     "telephone": settings?.contactPhone || "+966506396004",
     "email": settings?.contactEmail || "info@aburama.com",
@@ -106,12 +106,12 @@ export default function PublicLayout() {
   return (
     <div className="flex flex-col min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 overflow-x-clip max-w-full">
       <Helmet>
-        <meta property="og:title" content={settings?.siteName || (i18n.language === 'ar' ? 'أبو راما' : 'Abu Rama')} />
-        <meta property="og:description" content={settings?.siteDescription || t('home.subtitle')} />
+        <meta property="og:title" content={i18n.language === 'ar' ? 'أبو راما | حلول هندسية وتقنية في جدة' : 'Abu Rama | Engineering & Technical Solutions in Jeddah'} />
+        <meta property="og:description" content={t('home.subtitle')} />
         {settings?.logoUrl && <meta property="og:image" content={settings.logoUrl} />}
-        {settings?.siteName && <meta property="og:site_name" content={settings.siteName} />}
-        <meta property="twitter:title" content={settings?.siteName || (i18n.language === 'ar' ? 'أبو راما' : 'Abu Rama')} />
-        <meta property="twitter:description" content={settings?.siteDescription || t('home.subtitle')} />
+        <meta property="og:site_name" content={i18n.language === 'ar' ? 'أبو راما' : 'Abu Rama'} />
+        <meta property="twitter:title" content={i18n.language === 'ar' ? 'أبو راما | حلول هندسية وتقنية في جدة' : 'Abu Rama | Engineering & Technical Solutions in Jeddah'} />
+        <meta property="twitter:description" content={t('home.subtitle')} />
         {settings?.logoUrl && <meta name="twitter:image" content={settings.logoUrl} />}
         <script type="application/ld+json">
           {JSON.stringify(schemaData)}
@@ -128,4 +128,3 @@ export default function PublicLayout() {
     </div>
   );
 }
-

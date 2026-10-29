@@ -1,76 +1,34 @@
-import { useState, useEffect } from 'react';
+import { Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useSettings } from '../../contexts/SettingsContext';
 
 interface BrandIdentityProps {
-  /** Additional classes for the container */
   className?: string;
-  /** Custom classes for the logo image (e.g., max-h-12) */
   imageClassName?: string;
-  /** Custom classes for the fallback text */
   textClassName?: string;
 }
 
 export default function BrandIdentity({
   className = '',
-  imageClassName = 'max-h-12 md:max-h-14',
-  textClassName = 'text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300',
+  textClassName = 'text-gray-950 dark:text-white',
 }: BrandIdentityProps) {
-  const { settings } = useSettings();
   const { i18n } = useTranslation();
-  
-  const [imageError, setImageError] = useState(false);
-  const [useFallbackLogo, setUseFallbackLogo] = useState(false);
-
-  const fallbackTextAr = 'أبو راما';
-  const fallbackTextEn = 'Abu Rama';
-  const bundledLogo = '/logo.jpg';
-
-  const companyNameAr = settings?.companyNameAr || fallbackTextAr;
-  const companyNameEn = settings?.companyNameEn || fallbackTextEn;
-  const companyName = i18n.language === 'en' ? companyNameEn : companyNameAr;
-
-  const customLogo = settings?.logoUrl;
-  const currentLogo = customLogo || bundledLogo;
-  
-  useEffect(() => {
-    setImageError(false);
-    setUseFallbackLogo(false);
-  }, [customLogo]);
-
-  const activeSrc = useFallbackLogo ? bundledLogo : currentLogo;
-
-  const handleImageError = () => {
-    // If we haven't tried the fallback logo yet, and the custom logo failed, try the bundled logo.
-    if (!useFallbackLogo && customLogo && customLogo !== bundledLogo) {
-      setUseFallbackLogo(true);
-    } else {
-      // If the bundled logo itself failed, show typography fallback.
-      setImageError(true);
-    }
-  };
+  const isEnglish = i18n.language === 'en';
+  const companyName = isEnglish ? 'Abu Rama' : 'أبو راما';
+  const descriptor = isEnglish ? 'Engineering & Smart Solutions' : 'حلول هندسية وتقنية';
 
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      {!imageError ? (
-        <img 
-          src={activeSrc} 
-          srcSet={activeSrc ? `${activeSrc} 1x, ${activeSrc} 2x` : undefined}
-          sizes="(max-width: 768px) 48px, 56px"
-          alt={companyName}
-          className={`object-contain w-auto transition-transform duration-300 ${imageClassName}`}
-          onError={handleImageError}
-        />
-      ) : (
-          <div className="flex flex-col justify-center">
-            <span className={`text-xl md:text-2xl font-extrabold leading-tight tracking-tight ${textClassName}`}>
-              {companyName}
-            </span>
-            <span className="text-[10px] md:text-xs font-black tracking-[0.25em] text-blue-600 dark:text-blue-400 uppercase leading-none mt-1 opacity-90">
-              {companyNameEn}
-            </span>
-          </div>
-        )}
-      </div>
+    <div className={`flex items-center gap-3 ${className}`} aria-label={companyName}>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-lg shadow-amber-500/20 md:h-12 md:w-12">
+        <Zap className="h-6 w-6 fill-current md:h-7 md:w-7" aria-hidden="true" />
+      </span>
+      <span className="flex flex-col justify-center text-right leading-none">
+        <span className={`text-xl font-extrabold tracking-tight md:text-2xl ${textClassName}`}>
+          {companyName}
+        </span>
+        <span className="mt-1 text-[9px] font-bold tracking-wide text-blue-600 dark:text-blue-400 md:text-[10px]">
+          {descriptor}
+        </span>
+      </span>
+    </div>
   );
 }

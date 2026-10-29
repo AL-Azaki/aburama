@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useSettings } from '../../../contexts/SettingsContext';
 import { Badge } from '../../ui/Badge';
 
 export function HeroSection() {
   const { t, i18n } = useTranslation();
-  const { settings } = useSettings();
   const isAr = i18n.language === 'ar';
 
   return (
@@ -36,12 +34,12 @@ export function HeroSection() {
         </div>
         
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-8 tracking-tight leading-tight drop-shadow-2xl animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-          {settings?.siteName || t('home.title')} <br className="hidden md:block" />
+          {t('home.title')} <br className="hidden md:block" />
           <span className="text-accent drop-shadow-lg">{t('home.titleHighlight')}</span>
         </h1>
         
         <p className="text-xl md:text-2xl text-background/90 mb-12 max-w-3xl mx-auto leading-relaxed drop-shadow-md animate-fade-in-up font-light" style={{ animationDelay: '0.3s' }}>
-          {settings?.siteDescription || t('home.subtitle')}
+          {t('home.subtitle')}
         </p>
         
         <div className="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
