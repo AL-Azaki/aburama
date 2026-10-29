@@ -51,7 +51,9 @@ export function usePWAInstall() {
       setVisible(true)
     }
 
-    let timer = window.setTimeout(showBanner, 10000)
+    // Show the iOS instructions on the first visit and keep Android
+    // responsive to the native prompt event when the browser exposes it.
+    let timer = window.setTimeout(showBanner, 1200)
 
     const scrollHandler = () => {
       if (window.scrollY > 300) {
