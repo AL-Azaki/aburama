@@ -3,7 +3,6 @@
 
     RewriteEngine On
 
-    RewriteRule ^storage/(.*)$ public/storage/$1 [END]
     RewriteRule ^(build|icons|images|uploads)(/.*)?$ public/$1$2 [L]
     RewriteRule ^(favicon\.ico|favicon\.svg|logo\.png)$ public/$1 [L]
 
