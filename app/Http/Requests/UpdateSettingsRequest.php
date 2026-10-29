@@ -22,7 +22,7 @@ class UpdateSettingsRequest extends FormRequest
             if ($key === 'contactEmail') {
                 $rules[$key] = ['nullable', 'email', 'max:255'];
             } elseif (in_array($key, ['facebook', 'twitter', 'instagram', 'snapchat', 'tiktok'])) {
-                $rules[$key] = ['nullable', 'url', 'max:255'];
+                $rules[$key] = ['nullable', 'string', 'max:255'];
             } elseif (in_array($key, ['theme'])) {
                 $rules[$key] = ['nullable', 'string', 'in:light,dark'];
             } elseif (in_array($key, [

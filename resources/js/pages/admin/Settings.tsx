@@ -69,7 +69,6 @@ const MediaUploader = ({ label, id, value, onChange }: { label: string, id: stri
                 className="max-h-24 w-auto object-contain drop-shadow-sm" 
                 onError={() => { 
                   setImageError(true);
-                  toast.error('رابط الصورة غير صالح أو الصورة غير موجودة'); 
                 }} 
               />
               <button 
@@ -223,9 +222,13 @@ export default function AdminSettings() {
       }
 
       toast.success('تم حفظ الإعدادات بنجاح!');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to save settings:', error);
-      toast.error('حدث خطأ أثناء الحفظ');
+      const response = error?.response?.data;
+      const validationErrors = response?.errors
+        ? Object.values(response.errors).flat().join(' ')
+        : '';
+      toast.error(validationErrors || response?.message || 'تعذر حفظ الإعدادات. تحقق من البيانات وحاول مرة أخرى.');
     } finally {
       setSaving(false);
     }
@@ -734,4 +737,3 @@ export default function AdminSettings() {
     </div>
   );
 }
-
