@@ -34,21 +34,21 @@ export const FAQSection: React.FC = () => {
   return (
     <section 
       aria-labelledby="faq-section-title"
-      className="py-20 bg-white dark:bg-gray-900 transition-colors duration-300 border-t border-gray-100 dark:border-gray-800"
+      className="border-t border-slate-200 bg-white py-24 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900"
     >
       {/* Inject FAQPage Schema JSON-LD via react-helmet-async */}
       <FAQSchema />
 
-      <div className="container mx-auto px-4 max-w-4xl">
+      <div className="container mx-auto max-w-6xl px-4">
         {/* Header Section */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-sm font-semibold mb-4 shadow-sm">
+        <div className="mb-14 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-700 shadow-sm dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-400">
             <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t('faq.badge', 'الأسئلة الشائعة 💡')}</span>
           </div>
           <h2 
             id="faq-section-title"
-            className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight leading-tight"
+            className="mb-5 text-3xl font-black leading-tight tracking-tight text-slate-950 dark:text-white md:text-5xl"
           >
             {t('faq.title', 'إجابات واضحة لجميع')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">{t('faq.titleHighlight', 'استفساراتك التقنية والفنية')}</span>
           </h2>
@@ -58,7 +58,7 @@ export const FAQSection: React.FC = () => {
         </div>
 
         {/* Accordion List */}
-        <div className="space-y-4" role="region" aria-label={t('faq.badge', 'الأسئلة الشائعة')}>
+        <div className="mx-auto max-w-4xl space-y-3" role="region" aria-label={t('faq.badge', 'الأسئلة الشائعة')}>
           {faqs.map((faq, index) => {
             const isOpen = openId === faq.id;
             const questionText = t(`${faq.translationKey}.q`);
@@ -67,7 +67,7 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                className={`overflow-hidden rounded-[1.4rem] border transition-all duration-300 ${
                   isOpen
                     ? 'bg-amber-50/40 dark:bg-gray-800/90 border-amber-500/50 dark:border-amber-500/40 shadow-md'
                     : 'bg-gray-50 dark:bg-gray-800/50 border-gray-200/80 dark:border-gray-700/80 hover:border-amber-500/30 dark:hover:border-gray-600'

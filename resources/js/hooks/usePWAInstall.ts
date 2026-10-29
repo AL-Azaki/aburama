@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   canShowInstallBanner,
   dismissInstallBanner,
+  isAndroid,
   isIOS,
   isStandalone,
 } from '../utils/pwa'
@@ -19,6 +20,7 @@ export function usePWAInstall() {
 
   const [visible, setVisible] = useState(false)
   const [ios, setIOS] = useState(false)
+  const [android, setAndroid] = useState(false)
   const [canInstall, setCanInstall] = useState(false)
 
   const showBanner = useCallback(() => {
@@ -39,12 +41,14 @@ export function usePWAInstall() {
     if (isStandalone()) return
 
     setIOS(isIOS())
+    setAndroid(isAndroid())
 
     const installHandler = (event: Event) => {
       event.preventDefault()
 
       deferredPrompt.current = event as BeforeInstallPromptEvent
       setCanInstall(true)
+      setVisible(true)
     }
 
     let timer = window.setTimeout(showBanner, 10000)
@@ -75,18 +79,22 @@ export function usePWAInstall() {
   }, [showBanner])
 
   const install = async () => {
-    if (!deferredPrompt.current) return
+    const promptEvent = deferredPrompt.current
+    if (!promptEvent) return false
 
-    await deferredPrompt.current.prompt()
+    try {
+      await promptEvent.prompt()
+      const choice = await promptEvent.userChoice
 
-    const choice = await deferredPrompt.current.userChoice
+      if (choice.outcome === 'accepted') {
+        setVisible(false)
+      }
 
-    if (choice.outcome === 'accepted') {
-      setVisible(false)
+      return choice.outcome === 'accepted'
+    } finally {
+      deferredPrompt.current = null
+      setCanInstall(false)
     }
-
-    deferredPrompt.current = null
-    setCanInstall(false)
   }
 
   const dismiss = () => {
@@ -97,6 +105,7 @@ export function usePWAInstall() {
   return {
     visible,
     ios,
+    android,
     canInstall,
     install,
     dismiss,

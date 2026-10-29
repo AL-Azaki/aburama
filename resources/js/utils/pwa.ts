@@ -1,6 +1,10 @@
 export const isIOS = () => {
-  return /iphone|ipad|ipod/i.test(window.navigator.userAgent)
+  const userAgent = window.navigator.userAgent
+  return /iphone|ipad|ipod/i.test(userAgent) ||
+    (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1)
 }
+
+export const isAndroid = () => /android/i.test(window.navigator.userAgent)
 
 export const isStandalone = () => {
   return (

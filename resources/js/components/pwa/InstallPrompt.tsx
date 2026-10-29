@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, Share2, Smartphone, X } from 'lucide-react'
+import { Download, Share2, Smartphone, X, Settings2 } from 'lucide-react'
 import { usePWAInstall } from '../../hooks/usePWAInstall'
 
 export default function InstallPrompt() {
-  const { visible, ios, install, dismiss } = usePWAInstall()
+  const { visible, ios, android, canInstall, install, dismiss } = usePWAInstall()
 
   return (
     <AnimatePresence>
@@ -65,17 +65,17 @@ export default function InstallPrompt() {
 
                   <div className="mb-3 flex items-center gap-2 font-semibold text-white">
                     <Share2 size={18} />
-                    لتثبيت تطبيق أبو راما على iPhone
+                    لتثبيت أبو راما على iPhone أو iPad
                   </div>
 
                   <ol className="list-decimal space-y-2 pr-5">
-                    <li>افتح قائمة المشاركة في Safari.</li>
+                    <li>افتح الموقع في متصفح Safari.</li>
                     <li>اختر "إضافة إلى الشاشة الرئيسية".</li>
                     <li>اضغط "إضافة" لإكمال تثبيت التطبيق.</li>
                   </ol>
 
                 </div>
-              ) : (
+              ) : canInstall ? (
                 <button
                   onClick={install}
                   className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-slate-900 transition hover:bg-amber-400"
@@ -83,6 +83,14 @@ export default function InstallPrompt() {
                   <Download size={18} />
                     تثبيت الآن
                 </button>
+              ) : (
+                <div className="mt-6 rounded-xl bg-slate-800 p-4 text-sm leading-7 text-slate-300">
+                  <div className="mb-2 flex items-center gap-2 font-semibold text-white">
+                    <Settings2 size={18} />
+                    {android ? 'التثبيت من قائمة Chrome' : 'التثبيت من قائمة المتصفح'}
+                  </div>
+                  <p>{android ? 'افتح قائمة ⋮ في Chrome ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».' : 'افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».'}</p>
+                </div>
               )}
 
               <button
