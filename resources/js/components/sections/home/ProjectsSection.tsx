@@ -28,14 +28,20 @@ export function ProjectsSection({ projects, loading }: ProjectsSectionProps) {
   const { t } = useTranslation();
 
   return (
-    <section className="bg-white dark:bg-gray-900 py-16 overflow-hidden max-w-full transition-colors duration-300">
-      <div className="container mx-auto px-4 text-center mb-10">
-        <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">{t('home.projects.title')}</h2>
-        <p className="text-gray-500 dark:text-gray-400">{t('home.projects.subtitle')}</p>
+    <section className="max-w-full overflow-hidden bg-white py-20 transition-colors duration-300 dark:bg-slate-900 md:py-28">
+      <div className="container mx-auto mb-12 flex items-end justify-between gap-6 px-4 md:mb-14">
+        <div>
+          <span className="mb-4 block text-sm font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">{t('home.projects.eyebrow', 'أعمال تُرى وتُحكى')}</span>
+          <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white md:text-5xl">{t('home.projects.title')}</h2>
+          <p className="max-w-xl text-slate-500 dark:text-slate-400">{t('home.projects.subtitle')}</p>
+        </div>
+        <Link to="/portfolio" className="hidden shrink-0 rounded-full border border-slate-200 px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-amber-400 hover:text-amber-600 md:inline-flex dark:border-slate-700 dark:text-slate-200">
+          {t('home.projects.viewAll', 'عرض كل المشاريع')}
+        </Link>
       </div>
       
       <div className="w-full px-4">
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 no-scrollbar [touch-action:pan-y] w-full max-w-7xl mx-auto">
+        <div className="mx-auto flex w-full max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-8 [touch-action:pan-y] no-scrollbar md:gap-7">
           {loading && projects.length === 0 ? (
             [...Array(4)].map((_, i) => (
               <div key={i} className="relative w-72 sm:w-80 h-56 rounded-xl overflow-hidden shadow-sm shrink-0 snap-center border border-gray-200 dark:border-gray-700 animate-pulse bg-gray-300 dark:bg-gray-700">
@@ -113,7 +119,7 @@ function HomeProjectCard({ project }: { project: ProjectType }) {
   };
 
   return (
-    <Link to="/portfolio" className="relative w-72 sm:w-80 h-56 rounded-xl overflow-hidden shadow-sm shrink-0 snap-center group/card block border border-gray-200 dark:border-gray-700">
+    <Link to="/portfolio" className="group/card relative block h-72 w-[82vw] shrink-0 snap-center overflow-hidden rounded-[1.5rem] border border-slate-200 shadow-[0_18px_50px_-25px_rgba(15,23,42,0.5)] sm:w-[26rem] md:h-80 dark:border-slate-700">
       <div className="w-full h-full relative">
         {activeMedia ? (
           <OptimizedImage
@@ -169,4 +175,3 @@ function HomeProjectCard({ project }: { project: ProjectType }) {
     </Link>
   );
 }
-

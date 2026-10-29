@@ -65,31 +65,33 @@
       }
     },
     "howWeWork": {
-      "subtitle": "OUR PROCESS",
-      "title": "How We Work?",
-      "desc": "We designed a clear and smooth workflow to ensure you receive exceptional service with full transparency and reliability, from the first moment until you receive the warranty.",
+      "subtitle": "A CLEAR SERVICE EXPERIENCE",
+      "title": "From your first message to handover",
+      "desc": "We save you time with a practical process: understand the need, inspect the site, then deliver the right solution with a clear schedule and documented warranty.",
       "steps": {
         "s1": {
-          "title": "Request Service",
-          "desc": "Easily contact us and accurately specify the required service and location."
+          "title": "Send the details",
+          "desc": "Share your Jeddah location and a photo of the issue or project through WhatsApp."
         },
         "s2": {
-          "title": "Inspection & Evaluation",
-          "desc": "Our team visits you to evaluate the work and transparently determine the final cost."
+          "title": "Inspect & propose",
+          "desc": "We explain the right solution, cost and timeline before any work begins."
         },
         "s3": {
-          "title": "Professional Execution",
-          "desc": "We start working immediately using the latest equipment and the best professionals."
+          "title": "Build with care",
+          "desc": "An organized team, suitable materials and clear updates through completion."
         },
         "s4": {
-          "title": "Receive Warranty",
-          "desc": "We deliver the completed work to you with a comprehensive documented warranty on service quality."
+          "title": "Handover with confidence",
+          "desc": "Final checks, an organized handover, documented warranty and after-service support."
         }
       }
     },
     "projects": {
-      "title": "Our Featured Projects",
-      "subtitle": "Browse the latest projects we have implemented",
+      "eyebrow": "WORK THAT SPEAKS",
+      "title": "Projects delivered with confidence",
+      "subtitle": "A selection of electrical and technical solutions delivered for villas and businesses in Jeddah.",
+      "viewAll": "View all projects",
       "empty": "No projects added yet."
     },
     "testimonials": {

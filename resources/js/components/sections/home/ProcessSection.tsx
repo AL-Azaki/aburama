@@ -12,40 +12,40 @@ export function ProcessSection() {
   ];
 
   return (
-    <section className="py-24 bg-white dark:bg-gray-900 transition-colors duration-300 relative overflow-hidden">
+    <section className="relative overflow-hidden bg-slate-950 py-20 text-white transition-colors duration-300 md:py-28">
       {/* Background Gradients */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-amber-50/50 to-transparent dark:from-amber-900/5 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-gradient-to-t from-blue-50/50 to-transparent dark:from-blue-900/5 pointer-events-none"></div>
+      <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+      <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-20">
-          <span className="text-amber-500 font-bold tracking-wider uppercase text-sm mb-3 block">{t('home.howWeWork.subtitle')}</span>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6">{t('home.howWeWork.title')}</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+        <div className="mb-14 max-w-2xl">
+          <span className="mb-4 block text-sm font-bold uppercase tracking-[0.2em] text-amber-400">{t('home.howWeWork.subtitle')}</span>
+          <h2 className="mb-5 text-3xl font-extrabold md:text-5xl">{t('home.howWeWork.title')}</h2>
+          <p className="text-lg leading-8 text-slate-300">
             {t('home.howWeWork.desc')}
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 relative max-w-7xl mx-auto">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {/* Animated Dashed Connecting Line */}
-          <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[2px] border-t-2 border-dashed border-gray-200 dark:border-gray-700 z-0"></div>
+          <div className="absolute left-[12%] right-[12%] top-12 z-0 hidden h-px bg-gradient-to-r from-transparent via-amber-400/50 to-transparent lg:block"></div>
           
           {steps.map((step, index) => (
             <div key={index} className="relative z-10 flex flex-col items-center text-center group">
               {/* Step Number Badge */}
-              <div className={`absolute top-0 right-1/2 translate-x-[60%] -translate-y-1/2 w-8 h-8 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 flex items-center justify-center font-bold shadow-lg z-20 border-4 border-white dark:border-gray-900 transition-transform duration-300 group-hover:scale-110`}>
+              <div className="absolute right-1/2 top-0 z-20 flex h-9 w-9 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-slate-950 bg-amber-400 font-bold text-slate-950 shadow-lg transition-transform duration-300 group-hover:scale-110">
                 {index + 1}
               </div>
               
               {/* Icon Container */}
-              <div className={`w-24 h-24 rounded-full ${step.bg} ${step.color} border-4 ${step.border} flex items-center justify-center mb-8 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg ${step.hover} relative bg-white dark:bg-gray-800 z-10`}>
+              <div className={`relative z-10 mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-white/10 bg-white/10 ${step.color} shadow-xl backdrop-blur transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-white/15`}>
                 <step.icon className="w-10 h-10 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
               </div>
               
               {/* Content */}
-              <div className={`bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-3xl border border-gray-100 dark:border-gray-700/50 w-full flex-grow transition-all duration-300 shadow-sm ${step.hover}`}>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{step.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm md:text-base">{step.desc}</p>
+              <div className="w-full flex-grow rounded-3xl border border-white/10 bg-white/[0.06] p-6 text-right shadow-xl backdrop-blur transition-all duration-300 group-hover:border-amber-400/30">
+                <h3 className="mb-3 text-xl font-bold">{step.title}</h3>
+                <p className="text-sm leading-7 text-slate-300 md:text-base">{step.desc}</p>
               </div>
             </div>
           ))}
@@ -54,4 +54,3 @@ export function ProcessSection() {
     </section>
   );
 }
-

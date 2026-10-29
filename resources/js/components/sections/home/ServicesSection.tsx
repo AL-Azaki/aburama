@@ -124,7 +124,7 @@ function ServiceCard({ service, isAr, t, activeGalleryId, setActiveGalleryId }: 
 
   return (
     <div 
-      className="bg-surface dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col relative overflow-hidden group"
+      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-2 hover:border-amber-300 hover:shadow-[0_24px_60px_-28px_rgba(15,23,42,0.45)] dark:border-slate-700 dark:bg-slate-900"
       onMouseEnter={handleInteraction}
       onMouseLeave={() => setActiveGalleryId(null)}
       onFocus={handleInteraction}
@@ -134,7 +134,7 @@ function ServiceCard({ service, isAr, t, activeGalleryId, setActiveGalleryId }: 
       {/* Image Gallery Header - Clickable area */}
       <div 
         dir={isAr ? "rtl" : "ltr"} 
-        className="relative w-full aspect-[4/3] bg-gray-100 dark:bg-gray-900 overflow-hidden cursor-pointer"
+        className="relative aspect-[1.18] w-full cursor-pointer overflow-hidden bg-slate-100 dark:bg-slate-800"
         onClick={handleCardClick}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
@@ -159,7 +159,7 @@ function ServiceCard({ service, isAr, t, activeGalleryId, setActiveGalleryId }: 
                   src={img.url || getImageUrl(img.image_path)}
                   alt={`${title} - صورة ${i + 1}`}
                   loading={i === primaryIndex ? "eager" : "lazy"}
-                  className="w-full h-full object-contain relative z-10"
+                  className="relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
             ))}
@@ -212,8 +212,8 @@ function ServiceCard({ service, isAr, t, activeGalleryId, setActiveGalleryId }: 
         )}
       </div>
 
-      <div className="p-6 md:p-8 flex flex-col flex-1">
-        <h3 className="text-xl md:text-2xl font-bold mb-3 tracking-tight">
+      <div className="flex flex-1 flex-col p-6 md:p-7">
+        <h3 className="mb-3 text-xl font-extrabold tracking-tight md:text-2xl">
           <Link 
             to={`/services/${service.slug}`} 
             className="text-primary dark:text-white hover:text-accent transition-colors"
@@ -222,17 +222,17 @@ function ServiceCard({ service, isAr, t, activeGalleryId, setActiveGalleryId }: 
           </Link>
         </h3>
         
-        <p className="text-text-secondary dark:text-gray-400 mb-6 text-sm md:text-base leading-relaxed flex-1 line-clamp-3">
+        <p className="mb-6 line-clamp-3 flex-1 text-sm leading-7 text-slate-500 dark:text-slate-400 md:text-base">
           {description}
         </p>
         
         {service.slug && (
           <Link
             to={`/services/${service.slug}`}
-            className="pt-4 mt-auto border-t border-gray-100 dark:border-gray-700 flex items-center justify-between text-accent font-bold hover:text-primary dark:hover:text-white transition-colors duration-300 group/link"
+            className="group/link mt-auto flex items-center justify-between border-t border-slate-100 pt-4 font-bold text-slate-900 transition-colors duration-300 hover:text-amber-600 dark:border-slate-800 dark:text-white dark:hover:text-amber-400"
           >
             <span className="text-sm md:text-base">{t('serviceDetailPage.heroBadge', 'تصفح التفاصيل الفنية')}</span>
-            <div className="w-10 h-10 rounded-full bg-accent/10 dark:bg-accent/20 flex items-center justify-center group-hover/link:bg-primary dark:group-hover/link:bg-accent group-hover/link:text-white transition-all duration-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-amber-600 transition-all duration-300 group-hover/link:bg-amber-500 group-hover/link:text-white dark:bg-amber-500/10">
               <ArrowLeft className={`w-5 h-5 transition-transform duration-300 ${isAr ? 'group-hover/link:-translate-x-1' : 'rotate-180 group-hover/link:translate-x-1'}`} />
             </div>
           </Link>
@@ -266,13 +266,14 @@ export function ServicesSection() {
   }, [activeGalleryId]);
 
   return (
-    <section className="py-20 md:py-28 bg-background dark:bg-gray-900 transition-colors duration-300 relative overflow-hidden max-w-full">
+    <section className="relative max-w-full overflow-hidden bg-slate-50 py-20 transition-colors duration-300 dark:bg-slate-950 md:py-28">
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16 md:mb-20">
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary dark:text-white mb-6 tracking-tight transition-colors duration-300">
+        <div className="mb-12 max-w-3xl md:mb-16">
+          <span className="mb-4 block text-sm font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">{t('home.detailedServices.eyebrow', 'حلول مصممة لاحتياجك')}</span>
+          <h2 className="mb-5 text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white md:text-5xl">
             {t('home.detailedServices.title')} <span className="text-accent">{t('home.detailedServices.titleHighlight')}</span>
           </h2>
-          <p className="text-base md:text-xl text-text-secondary dark:text-gray-400 max-w-3xl mx-auto font-medium leading-relaxed transition-colors duration-300">
+          <p className="max-w-3xl text-base leading-8 text-slate-500 dark:text-slate-400 md:text-lg">
             {t('home.detailedServices.desc')}
           </p>
         </div>
