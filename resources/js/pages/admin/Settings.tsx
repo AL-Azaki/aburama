@@ -141,6 +141,7 @@ export default function AdminSettings() {
   const { settings, refreshSettings } = useSettings();
   const [activeTab, setActiveTab] = useState('general');
   const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const [formData, setFormData] = useState({
     siteName: '',
@@ -209,10 +210,18 @@ export default function AdminSettings() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setSaveMessage(null);
     
     try {
       await ApiClient.post('/settings', formData);
-      await refreshSettings();
+      setSaveMessage({ type: 'success', text: 'تم حفظ التغييرات بنجاح.' });
+      toast.success('تم حفظ التغييرات بنجاح!');
+
+      try {
+        await refreshSettings();
+      } catch (refreshError) {
+        console.error('Settings were saved, but refreshing the local copy failed:', refreshError);
+      }
       
       // Update i18n language if changed
       if (formData.language !== i18n.language) {
@@ -221,14 +230,15 @@ export default function AdminSettings() {
         document.documentElement.lang = formData.language;
       }
 
-      toast.success('تم حفظ الإعدادات بنجاح!');
     } catch (error: any) {
       console.error('Failed to save settings:', error);
       const response = error?.response?.data;
       const validationErrors = response?.errors
         ? Object.values(response.errors).flat().join(' ')
         : '';
-      toast.error(validationErrors || response?.message || 'تعذر حفظ الإعدادات. تحقق من البيانات وحاول مرة أخرى.');
+      const message = validationErrors || response?.message || 'تعذر حفظ الإعدادات. تحقق من البيانات وحاول مرة أخرى.';
+      setSaveMessage({ type: 'error', text: message });
+      toast.error(message);
     } finally {
       setSaving(false);
     }
@@ -293,7 +303,7 @@ export default function AdminSettings() {
 
         {/* Form Content */}
         <div className="flex-1 p-6 md:p-10">
-          <form onSubmit={handleSave} className="h-full flex flex-col">
+          <form onSubmit={handleSave} noValidate className="h-full flex flex-col">
             <div className="flex-1 space-y-6">
               
               {/* General Tab */}
@@ -719,6 +729,14 @@ export default function AdminSettings() {
 
             {/* Save Button */}
             <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700 flex justify-end">
+              {saveMessage && (
+                <p
+                  role="status"
+                  className={`me-auto self-center text-sm font-bold ${saveMessage.type === 'success' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}
+                >
+                  {saveMessage.text}
+                </p>
+              )}
               <Button 
                 type="submit" 
                 disabled={saving}

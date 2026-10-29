@@ -16,7 +16,7 @@ export const isStandalone = () => {
 }
 
 export const canShowInstallBanner = () => {
-  const lastDismiss = localStorage.getItem('pwa-dismiss')
+  const lastDismiss = localStorage.getItem('pwa-dismiss-v2')
 
   if (!lastDismiss) return true
 
@@ -26,5 +26,5 @@ export const canShowInstallBanner = () => {
 }
 
 export const dismissInstallBanner = () => {
-  localStorage.setItem('pwa-dismiss', Date.now().toString())
+  localStorage.setItem('pwa-dismiss-v2', Date.now().toString())
 }

@@ -27,7 +27,7 @@ export function usePWAInstall() {
     if (!canShowInstallBanner()) return
     if (isStandalone()) return
 
-    if (isIOS()) {
+    if (isIOS() || isAndroid()) {
       setVisible(true)
       return
     }
