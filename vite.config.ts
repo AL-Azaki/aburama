@@ -42,13 +42,13 @@ export default defineConfig({
 
         icons: [
           {
-            src: '/icons/icon-192.png',
+            src: '/icons/abu-rama-install-192.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'any maskable',
+            purpose: 'any',
           },
           {
-            src: '/icons/icon-512.png',
+            src: '/icons/abu-rama-install-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',

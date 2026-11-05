@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 export interface ModalBodyProps {
   children: React.ReactNode;
@@ -7,7 +7,7 @@ export interface ModalBodyProps {
 
 export const ModalBody: React.FC<ModalBodyProps> = ({ children, className = '' }) => {
   return (
-    <div className={`p-6 overflow-y-auto flex-1 bg-gray-50 dark:bg-gray-900/30 ${className}`}>
+    <div className={`p-5 sm:p-6 overflow-y-auto flex-1 bg-white dark:bg-slate-900 admin-scroll ${className}`}>
       {children}
     </div>
   );

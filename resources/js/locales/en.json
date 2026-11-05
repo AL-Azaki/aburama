@@ -103,20 +103,20 @@
     }
   },
   "services": {
-    "title": "Our Professional",
-    "titleHighlight": "Services",
-    "subtitle": "We offer a complete range of tech, electrical, and maintenance solutions specifically designed to meet your facility's needs with the highest standards of precision.",
+    "title": "Our",
+    "titleHighlight": "Professional Services",
+    "subtitle": "Clear, carefully delivered electrical, smart technology, and maintenance solutions that make your home or business safer, easier, and more efficient.",
     "startFrom": "Starts from",
     "currency": "SAR",
     "orderNow": "Order Now",
-    "ctaTitle": "Need a Custom Consultation?",
-    "ctaDesc": "Our engineering team is ready to answer your inquiries and provide the best technical solutions for your home or business.",
-    "ctaBtn": "Contact Us Now"
+    "ctaTitle": "Not sure which service you need?",
+    "ctaDesc": "Tell us what you need and the Abu Rama team will guide you to the right solution and next step.",
+    "ctaBtn": "Talk to our team"
   },
   "portfolio": {
-    "title": "Our",
-    "titleHighlight": "Portfolio",
-    "subtitle": "Browse our latest projects. We take pride in the quality of our work and our attention to the finest engineering details.",
+    "title": "Projects",
+    "titleHighlight": "delivered",
+    "subtitle": "Explore selected solutions delivered for homes and businesses across Jeddah and Saudi Arabia, from planning through handover.",
     "all": "All",
     "empty": "No projects in this category currently.",
     "comingSoon": "Image Coming Soon"
@@ -434,9 +434,9 @@
     "desc": "Abu Rama is your premier choice for integrated technical, electrical, and home maintenance solutions. We are committed to the highest standards of quality and professionalism.",
     "keywords": "About Us, Abu Rama, Villa Maintenance, Electrical Wiring, Technical Solutions, Electrical Engineering",
     "hero": {
-      "badge": "Trusted Engineering Identity & Deep Field Expertise 🚀",
+      "badge": "Field experience you can trust, results you can see 🚀",
       "title": "Abu Rama Integrated Solutions",
-      "subtitle": "We offer comprehensive engineering solutions combining safe electrical setups, smart technologies, and flawless execution for all maintenance and decor works, strictly following safety and quality standards."
+      "subtitle": "We make electrical, smart technology, and maintenance work clearer and more organised, from understanding your needs to a safe, comfortable handover."
     },
     "aboutCompany": {
       "title": "About The Company",

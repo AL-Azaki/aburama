@@ -15,8 +15,8 @@ export const ServicePricing: React.FC<ServicePricingProps> = ({ className = '' }
     // All pricing types revert to a standardized consultation message.
     return (
       <div className="flex items-center">
-        <span className="text-lg md:text-xl font-bold text-gray-900 dark:text-white">
-          {t('serviceDetailPage.pricingPolicy', 'The price is discussed after reviewing the work and its details.')}
+        <span className="text-sm font-bold leading-7 text-slate-700 dark:text-slate-200">
+          {t('serviceDetailPage.pricingPolicy', 'نحدد نطاق العمل والتفاصيل المناسبة بعد معاينة احتياجك.')}
         </span>
       </div>
     );

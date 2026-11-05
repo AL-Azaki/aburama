@@ -27,12 +27,12 @@ export const ServiceGallery: React.FC<ServiceGalleryProps> = ({ gallery, classNa
         <div className="flex md:hidden overflow-x-auto gap-4 pb-6 snap-x snap-mandatory hide-scrollbar">
           {gallery.map((image, idx) => (
             <div key={idx} className="flex-none w-[80vw] snap-center">
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md border border-gray-100 dark:border-gray-800">
+              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-slate-50 p-2 shadow-md dark:border-gray-800 dark:bg-slate-800">
                 <img 
                   src={image} 
                   alt={`صورة ${idx + 1}`} 
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </div>
@@ -42,12 +42,12 @@ export const ServiceGallery: React.FC<ServiceGalleryProps> = ({ gallery, classNa
         {/* Desktop: Grid */}
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-6">
           {gallery.map((image, idx) => (
-            <div key={idx} className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md group border border-gray-100 dark:border-gray-800">
+            <div key={idx} className="group relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-slate-50 p-2 shadow-md dark:border-gray-800 dark:bg-slate-800">
               <img 
                 src={image} 
                 alt={`صورة ${idx + 1}`} 
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
             </div>

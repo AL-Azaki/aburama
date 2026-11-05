@@ -1,32 +1,43 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { getLandingPages } from '../../../lib/marketing/landingPages';
 import { Helmet } from 'react-helmet-async';
 import { fetchCachedTemplates } from '../../../lib/marketing/campaignTemplatesCache';
 import { Link } from 'react-router-dom';
-import { 
-  Rocket, MousePointerClick, Megaphone, Link2, 
-  CheckCircle2, XCircle, AlertCircle, ChevronLeft, ShieldCheck
+import {
+  Rocket,
+  MousePointerClick,
+  Megaphone,
+  Link2,
+  CheckCircle2,
+  XCircle,
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+  BookOpen,
+  LineChart,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../../contexts/SettingsContext';
-
+import { AdminPageHeader } from '../../../components/admin/AdminPageHeader';
+import { Badge } from '../../../components/ui/Badge';
+import { Button } from '../../../components/ui/Button';
 
 export default function Overview() {
+  const { i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
+  const ChevronIcon = isRtl ? ChevronLeft : ChevronRight;
+
   const { settings } = useSettings();
   const [templatesCount, setTemplatesCount] = useState(0);
   const [landingPagesCount, setLandingPagesCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchCounts();
-  }, []);
-
   const fetchCounts = async () => {
     try {
-      // Fetch templates
       const templates = await fetchCachedTemplates();
       setTemplatesCount(templates?.length || 0);
 
-      // Count landing pages (excluding dynamic detail pages and admin)
       const { count } = getLandingPages();
       setLandingPagesCount(count);
     } catch (e) {
@@ -35,6 +46,11 @@ export default function Overview() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchCounts();
+  }, []);
 
   const getTrackingStatus = (enabledKey: string, valKey: string) => {
     if (!settings) return 'disabled';
@@ -55,148 +71,292 @@ export default function Overview() {
   ];
 
   const StatusIcon = ({ status }: { status: string }) => {
-    if (status === 'configured') return <CheckCircle2 className="w-5 h-5 text-green-500" />;
-    if (status === 'needs_attention') return <AlertCircle className="w-5 h-5 text-red-500" />;
-    return <XCircle className="w-5 h-5 text-gray-400" />;
+    if (status === 'configured') return <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />;
+    if (status === 'needs_attention') return <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />;
+    return <XCircle className="w-4 h-4 text-slate-400 shrink-0" />;
   };
 
   const StatusBadge = ({ status }: { status: string }) => {
-    if (status === 'configured') return <span className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2 py-1 rounded text-xs font-bold">مهيأ</span>;
-    if (status === 'needs_attention') return <span className="bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 px-2 py-1 rounded text-xs font-bold">يحتاج انتباه</span>;
-    return <span className="bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400 px-2 py-1 rounded text-xs font-bold">معطل</span>;
+    if (status === 'configured')
+      return (
+        <Badge variant="success" size="sm">
+          {isRtl ? 'مهيأ' : 'Configured'}
+        </Badge>
+      );
+    if (status === 'needs_attention')
+      return (
+        <Badge variant="danger" size="sm">
+          {isRtl ? 'يحتاج انتباه' : 'Needs Attention'}
+        </Badge>
+      );
+    return (
+      <Badge variant="default" size="sm">
+        {isRtl ? 'معطل' : 'Disabled'}
+      </Badge>
+    );
   };
 
-  const isTrackingReady = trackers.some(t => t.status === 'configured');
+  const isTrackingReady = trackers.some((t) => t.status === 'configured');
   const isLandingReady = landingPagesCount > 0;
   const isTemplateReady = templatesCount > 0;
   const isOverallReady = isTrackingReady && isTemplateReady;
 
   return (
-    <div className="max-w-6xl mx-auto pb-12">
+    <div className="space-y-6 pb-10">
       <Helmet>
-        <title>نظرة عامة على التسويق | مركز التسويق</title>
+        <title>{isRtl ? 'نظرة عامة على التسويق | مركز التسويق' : 'Marketing Overview | Admin Dashboard'}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Helmet>
 
-      <div className="mb-8 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-amber-50 dark:bg-amber-900/30 text-amber-500 rounded-xl flex items-center justify-center shrink-0">
-            <Rocket className="w-6 h-6" />
+      <AdminPageHeader
+        title={isRtl ? 'مركز التسويق (Marketing Center)' : 'Marketing Center'}
+        description={
+          isRtl
+            ? 'نظرة عامة على جاهزية موقعك لإطلاق الحملات الإعلانية وتتبع التحويلات'
+            : 'Overview of your campaign readiness, tracking pixels, and landing pages'
+        }
+        icon={<Rocket className="w-5 h-5" />}
+        breadcrumbs={[{ label: isRtl ? 'النمو والتسويق' : 'Growth & Marketing' }]}
+        actions={
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <Link to="/admin/marketing/guide" className="flex-1 sm:flex-none">
+              <Button variant="outline" size="sm" leftIcon={<BookOpen className="w-4 h-4" />} fullWidth>
+                {isRtl ? 'دليل التسويق' : 'Marketing Guide'}
+              </Button>
+            </Link>
+            <Link to="/admin/marketing/tracking" className="flex-1 sm:flex-none">
+              <Button variant="primary" size="sm" leftIcon={<LineChart className="w-4 h-4" />} fullWidth>
+                {isRtl ? 'إعدادات التتبع' : 'Configure Tracking'}
+              </Button>
+            </Link>
           </div>
+        }
+      />
+
+      {/* Top KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">مركز التسويق (Marketing Center)</h1>
-            <p className="text-gray-500 dark:text-gray-400 mt-1">نظرة عامة على جاهزية موقعك لإطلاق الحملات الإعلانية</p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {isRtl ? 'بكسلات التتبع المفعلة' : 'Active Tracking Pixels'}
+            </p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1 font-mono">
+              {trackers.filter((t) => t.status === 'configured').length} / {trackers.length}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+            <LineChart className="w-5 h-5" />
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {isRtl ? 'صفحات الهبوط الأساسية' : 'Core Landing Pages'}
+            </p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1 font-mono">
+              {loading ? '-' : landingPagesCount}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+            <MousePointerClick className="w-5 h-5" />
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {isRtl ? 'قوالب الحملات الإعلانية' : 'Campaign Copy Templates'}
+            </p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1 font-mono">
+              {loading ? '-' : templatesCount}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <Megaphone className="w-5 h-5" />
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Readiness Checklist */}
-        <div className="lg:col-span-2 space-y-8">
-          
+        <div className="lg:col-span-2 space-y-6">
           {/* Readiness Banner */}
-          <div className={`p-6 rounded-3xl border flex items-center gap-4 ${
-            isOverallReady 
-            ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' 
-            : 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800'
-          }`}>
-            {isOverallReady ? (
-              <ShieldCheck className="w-12 h-12 text-green-500 shrink-0" />
-            ) : (
-              <AlertCircle className="w-12 h-12 text-amber-500 shrink-0" />
-            )}
+          <div
+            className={`p-5 rounded-xl border flex items-start sm:items-center gap-4 ${
+              isOverallReady
+                ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200/80 dark:border-emerald-900/60'
+                : 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-200/80 dark:border-amber-900/60'
+            }`}
+          >
+            <div
+              className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                isOverallReady
+                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                  : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+              }`}
+            >
+              {isOverallReady ? <ShieldCheck className="w-6 h-6" /> : <AlertCircle className="w-6 h-6" />}
+            </div>
             <div>
-              <h2 className={`text-xl font-bold mb-1 ${isOverallReady ? 'text-green-800 dark:text-green-400' : 'text-amber-800 dark:text-amber-400'}`}>
-                {isOverallReady ? 'الموقع جاهز لإطلاق الحملات' : 'الموقع بحاجة لبعض الإعدادات قبل الإطلاق'}
+              <h2
+                className={`text-base font-bold mb-0.5 ${
+                  isOverallReady ? 'text-emerald-900 dark:text-emerald-300' : 'text-amber-900 dark:text-amber-300'
+                }`}
+              >
+                {isOverallReady
+                  ? isRtl
+                    ? 'الموقع جاهز لإطلاق الحملات'
+                    : 'Your website is ready for campaign launch'
+                  : isRtl
+                    ? 'الموقع بحاجة لبعض الإعدادات قبل الإطلاق'
+                    : 'Additional setup recommended before launching ads'}
               </h2>
-              <p className={`text-sm ${isOverallReady ? 'text-green-600 dark:text-green-500' : 'text-amber-600 dark:text-amber-500'}`}>
-                {isOverallReady 
-                  ? 'رائع! لديك أكواد تتبع مفعلة وقوالب جاهزة. يمكنك إطلاق حملاتك الآن بأمان.' 
-                  : 'يرجى إكمال خطوات الجاهزية أدناه لضمان نجاح حملاتك الإعلانية وتتبعها بدقة.'}
+              <p
+                className={`text-xs leading-relaxed ${
+                  isOverallReady ? 'text-emerald-700 dark:text-emerald-400/90' : 'text-amber-700 dark:text-amber-400/90'
+                }`}
+              >
+                {isOverallReady
+                  ? isRtl
+                    ? 'رائع! لديك أكواد تتبع مفعلة وقوالب جاهزة. يمكنك إطلاق حملاتك الآن بأمان.'
+                    : 'Tracking pixels and ad copy templates are configured. You can launch campaigns with full attribution.'
+                  : isRtl
+                    ? 'يرجى إكمال خطوات الجاهزية أدناه لضمان نجاح حملاتك الإعلانية وتتبعها بدقة.'
+                    : 'Complete the readiness checklist below to ensure accurate conversion tracking.'}
               </p>
             </div>
           </div>
 
           {/* Launch Readiness Flow */}
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
-            <h3 className="font-bold text-xl text-gray-900 dark:text-white mb-6">خطوات إطلاق الحملة (Readiness Flow)</h3>
-            
-            <div className="space-y-6 relative before:absolute before:inset-y-0 before:right-4 before:w-0.5 before:bg-gray-100 dark:before:bg-gray-700">
-              
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800 p-6">
+            <h3 className="font-bold text-base text-slate-900 dark:text-white mb-5">
+              {isRtl ? 'خطوات إطلاق الحملة (Readiness Flow)' : 'Campaign Launch Readiness Flow'}
+            </h3>
+
+            <div className="space-y-4">
               {/* Step 1 */}
-              <div className="relative flex gap-6 items-start">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 z-10 ${isTrackingReady ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500'}`}>
-                  {isTrackingReady ? <CheckCircle2 className="w-5 h-5" /> : '1'}
+              <div className="flex gap-4 items-start p-4 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                <div
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
+                    isTrackingReady
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {isTrackingReady ? <CheckCircle2 className="w-4 h-4" /> : '1'}
                 </div>
-                <div className="flex-1 bg-gray-50 dark:bg-gray-900/50 p-5 rounded-2xl border border-gray-100 dark:border-gray-700">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <h4 className="font-bold text-gray-900 dark:text-white text-lg">تهيئة أكواد التتبع</h4>
-                      <p className="text-gray-500 text-sm mt-1">يجب تفعيل كود تتبع واحد على الأقل لمعرفة نتائج إعلاناتك.</p>
-                    </div>
-                    {!isTrackingReady && (
-                      <Link to="/admin/marketing/tracking" className="text-sm font-bold text-amber-600 hover:text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg transition-colors">تكوين الآن</Link>
-                    )}
+                <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                      {isRtl ? 'تهيئة أكواد التتبع' : 'Configure Tracking Pixels'}
+                    </h4>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
+                      {isRtl
+                        ? 'يجب تفعيل كود تتبع واحد على الأقل لمعرفة نتائج إعلاناتك.'
+                        : 'Enable at least one analytics or ad pixel to measure campaign ROI.'}
+                    </p>
                   </div>
+                  <Link to="/admin/marketing/tracking" className="shrink-0">
+                    <Button variant={isTrackingReady ? 'outline' : 'primary'} size="sm">
+                      {isTrackingReady ? (isRtl ? 'مراجعة' : 'Review') : isRtl ? 'تكوين الآن' : 'Configure Now'}
+                    </Button>
+                  </Link>
                 </div>
               </div>
 
               {/* Step 2 */}
-              <div className="relative flex gap-6 items-start">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 z-10 ${isLandingReady ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500'}`}>
-                  {isLandingReady ? <CheckCircle2 className="w-5 h-5" /> : '2'}
+              <div className="flex gap-4 items-start p-4 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                <div
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
+                    isLandingReady
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {isLandingReady ? <CheckCircle2 className="w-4 h-4" /> : '2'}
                 </div>
-                <div className="flex-1 bg-gray-50 dark:bg-gray-900/50 p-5 rounded-2xl border border-gray-100 dark:border-gray-700">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <h4 className="font-bold text-gray-900 dark:text-white text-lg">اختيار صفحة هبوط</h4>
-                      <p className="text-gray-500 text-sm mt-1">يوجد {landingPagesCount} صفحة جاهزة لاستقبال الزوار.</p>
-                    </div>
-                    <Link to="/admin/marketing/landing-pages" className="text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg transition-colors">استعراض</Link>
+                <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                      {isRtl ? 'اختيار صفحة هبوط' : 'Select Target Landing Page'}
+                    </h4>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
+                      {isRtl
+                        ? `يوجد ${landingPagesCount} صفحة جاهزة لاستقبال الزوار.`
+                        : `${landingPagesCount} destination pages ready for campaign traffic.`}
+                    </p>
                   </div>
+                  <Link to="/admin/marketing/landing-pages" className="shrink-0">
+                    <Button variant="outline" size="sm">
+                      {isRtl ? 'استعراض' : 'Browse Pages'}
+                    </Button>
+                  </Link>
                 </div>
               </div>
 
               {/* Step 3 */}
-              <div className="relative flex gap-6 items-start">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 z-10 ${isTemplateReady ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500'}`}>
-                  {isTemplateReady ? <CheckCircle2 className="w-5 h-5" /> : '3'}
+              <div className="flex gap-4 items-start p-4 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                <div
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
+                    isTemplateReady
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {isTemplateReady ? <CheckCircle2 className="w-4 h-4" /> : '3'}
                 </div>
-                <div className="flex-1 bg-gray-50 dark:bg-gray-900/50 p-5 rounded-2xl border border-gray-100 dark:border-gray-700">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <h4 className="font-bold text-gray-900 dark:text-white text-lg">تجهيز نصوص الإعلان</h4>
-                      <p className="text-gray-500 text-sm mt-1">{isTemplateReady ? `تم إنشاء ${templatesCount} قالب.` : 'لم تقم بإنشاء أي قوالب نصوص إعلانية بعد.'}</p>
-                    </div>
-                    {!isTemplateReady && (
-                      <Link to="/admin/marketing/campaigns" className="text-sm font-bold text-amber-600 hover:text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg transition-colors">إنشاء قالب</Link>
-                    )}
+                <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                      {isRtl ? 'تجهيز نصوص الإعلان' : 'Prepare Ad Copy Templates'}
+                    </h4>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
+                      {isTemplateReady
+                        ? isRtl
+                          ? `تم إنشاء ${templatesCount} قالب جاهز للنسخ.`
+                          : `${templatesCount} ad copy templates ready to use.`
+                        : isRtl
+                          ? 'لم تقم بإنشاء أي قوالب نصوص إعلانية بعد.'
+                          : 'No ad copy templates created yet.'}
+                    </p>
                   </div>
+                  <Link to="/admin/marketing/campaigns" className="shrink-0">
+                    <Button variant={isTemplateReady ? 'outline' : 'primary'} size="sm">
+                      {isTemplateReady ? (isRtl ? 'إدارة القوالب' : 'Manage') : isRtl ? 'إنشاء قالب' : 'Create Template'}
+                    </Button>
+                  </Link>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
 
         {/* Right Column: Tracking Statuses & Quick Actions */}
         <div className="space-y-6">
-          
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="font-bold text-gray-900 dark:text-white">حالة بكسلات التتبع</h3>
-              <Link to="/admin/marketing/tracking" className="text-xs font-bold text-amber-500 hover:text-amber-600 flex items-center">
-                تعديل <ChevronLeft className="w-3 h-3 ml-1" />
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800 p-5">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+                {isRtl ? 'حالة بكسلات التتبع' : 'Tracking Pixels Status'}
+              </h3>
+              <Link
+                to="/admin/marketing/tracking"
+                className="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-0.5"
+              >
+                <span>{isRtl ? 'تعديل' : 'Edit'}</span>
+                <ChevronIcon className="w-3.5 h-3.5" />
               </Link>
             </div>
-            
-            <div className="space-y-4">
+
+            <div className="space-y-2.5">
               {trackers.map((t, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-100 dark:border-gray-700">
-                  <div className="flex items-center gap-3">
+                <div
+                  key={idx}
+                  className="flex items-center justify-between p-3 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg border border-slate-200/60 dark:border-slate-800"
+                >
+                  <div className="flex items-center gap-2.5">
                     <StatusIcon status={t.status} />
-                    <span className="font-semibold text-gray-800 dark:text-gray-200 text-sm">{t.name}</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">{t.name}</span>
                   </div>
                   <StatusBadge status={t.status} />
                 </div>
@@ -204,38 +364,27 @@ export default function Overview() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <h3 className="font-bold text-gray-900 dark:text-white mb-4">إحصائيات التسويق</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-2xl text-center border border-blue-100 dark:border-blue-800/50">
-                <MousePointerClick className="w-6 h-6 text-blue-500 mx-auto mb-2" />
-                <div className="text-2xl font-black text-blue-600 dark:text-blue-400">{loading ? '-' : landingPagesCount}</div>
-                <div className="text-xs font-bold text-blue-800 dark:text-blue-300 mt-1">صفحة هبوط</div>
-              </div>
-              <div className="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-2xl text-center border border-purple-100 dark:border-purple-800/50">
-                <Megaphone className="w-6 h-6 text-purple-500 mx-auto mb-2" />
-                <div className="text-2xl font-black text-purple-600 dark:text-purple-400">{loading ? '-' : templatesCount}</div>
-                <div className="text-xs font-bold text-purple-800 dark:text-purple-300 mt-1">قالب إعلاني</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-            <Link to="/admin/marketing/url-builder" className="flex items-center gap-4 p-5 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-              <div className="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <Link
+              to="/admin/marketing/url-builder"
+              className="flex items-center gap-3.5 p-5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+            >
+              <div className="w-10 h-10 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-xl flex items-center justify-center shrink-0">
                 <Link2 className="w-5 h-5" />
               </div>
-              <div className="flex-1">
-                <h4 className="font-bold text-gray-900 dark:text-white">منشئ الروابط الذكية</h4>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">أنشئ روابط تتبع (UTM) لحملاتك بسرعة</p>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+                  {isRtl ? 'منشئ الروابط الذكية' : 'Smart UTM URL Builder'}
+                </h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                  {isRtl ? 'أنشئ روابط تتبع (UTM) لحملاتك بسرعة' : 'Generate campaign UTM tracking links'}
+                </p>
               </div>
-              <ChevronLeft className="w-5 h-5 text-gray-400" />
+              <ChevronIcon className="w-4 h-4 text-slate-400 shrink-0" />
             </Link>
           </div>
-
         </div>
       </div>
     </div>
   );
 }
-

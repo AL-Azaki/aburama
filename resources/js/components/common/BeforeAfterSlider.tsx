@@ -126,7 +126,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       onKeyDown={handleKeyDown}
       onMouseDown={handleMouseDown}
       onTouchStart={handleTouchStart}
-      className={`relative w-full overflow-hidden rounded-3xl select-none cursor-ew-resize border border-gray-200 dark:border-gray-700 shadow-xl bg-gray-950 group focus:outline-none focus:ring-4 focus:ring-amber-500/50 transition-shadow ${className}`}
+      className={`relative w-full overflow-hidden rounded-3xl select-none cursor-ew-resize border border-gray-200 dark:border-gray-700 shadow-xl bg-slate-100 dark:bg-slate-800 group focus:outline-none focus:ring-4 focus:ring-amber-500/50 transition-shadow ${className}`}
       style={{ minHeight: '340px' }}
     >
       {/* Background Image: AFTER (Underneath layer, showing full engineered result) */}
@@ -135,7 +135,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           src={afterImage}
           alt={afterAlt || displayAfterLabel}
           loading="lazy"
-          className="w-full h-full object-cover pointer-events-none"
+          className="w-full h-full object-contain p-2 sm:p-4 pointer-events-none"
         />
         {/* After Badge */}
         <div
@@ -161,7 +161,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           src={beforeImage}
           alt={beforeAlt || displayBeforeLabel}
           loading="lazy"
-          className="w-full h-full object-cover pointer-events-none"
+          className="w-full h-full object-contain p-2 sm:p-4 pointer-events-none"
         />
         {/* Before Badge */}
         <div
@@ -202,4 +202,3 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 };
 
 export default BeforeAfterSlider;
-

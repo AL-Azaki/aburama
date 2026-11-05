@@ -261,7 +261,7 @@ export default function CaseStudyDetailPage() {
       name: isAr ? 'أبو راما' : 'Abu Rama Electric',
       logo: {
         '@type': 'ImageObject',
-        url: `${window.location.origin}/logo.jpg`,
+        url: `${window.location.origin}/logo.png`,
       },
     },
     spatialCoverage: {
@@ -282,6 +282,7 @@ export default function CaseStudyDetailPage() {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
         <meta name="keywords" content={`${category}, ${locationDistrict}, دراسة حالة هندسية, مشاريع أبو راما, صيانة تقنية`} />
+        <link rel="canonical" href={`${window.location.origin}/portfolio/${caseStudy.slug}`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:type" content="article" />
@@ -572,4 +573,3 @@ export default function CaseStudyDetailPage() {
     </div>
   );
 }
-

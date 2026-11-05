@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'fullscreen';
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '4xl' | 'fullscreen';
 
 export interface ModalProps {
   open: boolean;
@@ -17,7 +17,9 @@ const sizeClasses: Record<ModalSize, string> = {
   sm: 'max-w-sm',
   md: 'max-w-md',
   lg: 'max-w-lg',
-  xl: 'max-w-xl',
+  xl: 'max-w-2xl',
+  '2xl': 'max-w-3xl',
+  '4xl': 'max-w-5xl',
   fullscreen: 'max-w-full h-full m-0 rounded-none',
 };
 
@@ -104,7 +106,7 @@ export const ModalBase: React.FC<ModalProps> = ({
 
   const modalContent = (
     <div 
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/50 transition-opacity" 
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-[2px] transition-opacity" 
       onClick={handleOutsideClick}
       role="dialog"
       aria-modal="true"
@@ -114,8 +116,8 @@ export const ModalBase: React.FC<ModalProps> = ({
       <div 
         ref={modalRef}
         tabIndex={-1}
-        className={`bg-white dark:bg-gray-800 shadow-xl w-full flex flex-col overflow-hidden outline-none animate-fade-in-up ${
-          isFullscreen ? sizeClasses.fullscreen : `rounded-xl max-h-[90vh] sm:max-h-[85vh] ${sizeClasses[size]}`
+        className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl w-full flex flex-col overflow-hidden outline-none animate-fade-in-up ${
+          isFullscreen ? sizeClasses.fullscreen : `rounded-2xl max-h-[92vh] sm:max-h-[88vh] ${sizeClasses[size]}`
         }`}
         onClick={(e) => e.stopPropagation()}
       >

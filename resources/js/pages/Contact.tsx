@@ -107,14 +107,19 @@ export default function Contact() {
       <Helmet>
         <title>{t('nav.contact')} | {settings?.siteName || t('home.title')}</title>
         <meta name="description" content={settings?.siteDescription || t('contact.subtitle')} />
-        <meta name="keywords" content={t('home.keywords', "تواصل معنا, صيانة منزلية")} />
+        <meta name="keywords" content={t('home.keywords', "تواصل معنا, صيانة منزلية, كهربائي جدة, شبكات ومنازل ذكية")} />
+        <link rel="canonical" href={`${window.location.origin}/contact`} />
+        <meta property="og:title" content={`${t('nav.contact')} | ${settings?.siteName || t('home.title')}`} />
+        <meta property="og:description" content={settings?.siteDescription || t('contact.subtitle')} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${window.location.origin}/contact`} />
       </Helmet>
       <div className="container mx-auto px-4">
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 mb-4 border border-amber-200 dark:border-amber-800/50 shadow-sm">
-            ⚡ {isAr ? 'استجابة واضحة وخدمة منظمة' : 'Clear Response & Organised Service'}
+            ⚡ {isAr ? 'اطلبها بسهولة ونخدمك بوضوح' : 'Easy booking, clear service'}
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight leading-tight">
             {t('contact.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600">{t('contact.titleHighlight')}</span> {t('contact.titleAfter')}
@@ -126,7 +131,7 @@ export default function Contact() {
 
         {/* Main Form Container - Primary Focus */}
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 dark:border-gray-700/80 transition-all duration-300">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/5 transition-all duration-300 dark:border-gray-700/80 dark:bg-gray-800 sm:p-2">
 
             {success ? (
               <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/40 dark:to-emerald-900/20 p-8 md:p-10 rounded-3xl text-center shadow-lg border border-green-100 dark:border-green-800/50 animate-in fade-in zoom-in duration-500 relative overflow-hidden">
@@ -168,7 +173,7 @@ export default function Contact() {
                     </div>
                   )}
 
-                  <form onSubmit={handleSubmit} className="space-y-8">
+                  <form onSubmit={handleSubmit} className="space-y-8 p-5 sm:p-8">
 
                     {/* Section 1: Customer Information */}
                     <div className="space-y-4">
@@ -181,7 +186,7 @@ export default function Contact() {
                         </h3>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+                      <div className="grid grid-cols-1 gap-5 pt-1 md:grid-cols-2">
                       <div>
                           <label htmlFor="contact-name" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                             {t('contact.formName')} <span className="text-red-500">*</span>
@@ -198,7 +203,7 @@ export default function Contact() {
                             minLength={3}
                             value={formData.name}
                             onChange={handleChange}
-                              className="!w-full !pr-12 !pl-4 !bg-gray-50 dark:!bg-gray-700/60 focus:!bg-white dark:focus:!bg-gray-800 transition-all rounded-xl"
+                              className="!w-full !rounded-2xl !border-slate-200 !bg-slate-50 !py-3.5 !pr-12 !pl-4 shadow-none focus:!bg-white dark:!border-gray-600 dark:!bg-gray-700/60 dark:focus:!bg-gray-800"
                             placeholder="الاسم الثلاثي..."
                           />
                         </div>
@@ -222,7 +227,7 @@ export default function Contact() {
                             value={formData.phone}
                             onChange={handleChange}
                             dir="ltr"
-                              className="!w-full !pr-12 !pl-4 text-right !bg-gray-50 dark:!bg-gray-700/60 focus:!bg-white dark:focus:!bg-gray-800 transition-all rounded-xl"
+                              className="!w-full !rounded-2xl !border-slate-200 !bg-slate-50 !py-3.5 !pr-12 !pl-4 text-right shadow-none focus:!bg-white dark:!border-gray-600 dark:!bg-gray-700/60 dark:focus:!bg-gray-800"
                             placeholder="05X XXX XXXX"
                           />
                         </div>
@@ -242,7 +247,7 @@ export default function Contact() {
                         </h3>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+                      <div className="grid grid-cols-1 gap-5 pt-1 md:grid-cols-2">
                       <div>
                           <label htmlFor="contact-service" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                             {t('contact.formService')} <span className="text-red-500">*</span>
@@ -305,7 +310,7 @@ export default function Contact() {
                           value={formData.description}
                           onChange={handleChange}
                           rows={4}
-                            className="!w-full !pr-12 !pl-4 !bg-gray-50 dark:!bg-gray-700/60 focus:!bg-white dark:focus:!bg-gray-800 transition-all rounded-xl resize-none"
+                            className="!w-full !rounded-2xl !border-slate-200 !bg-slate-50 !py-3.5 !pr-12 !pl-4 shadow-none focus:!bg-white dark:!border-gray-600 dark:!bg-gray-700/60 dark:focus:!bg-gray-800 resize-none"
                           placeholder="يرجى كتابة تفاصيل المشكلة أو الطلب بدقة لتسهيل خدمتك..."
                         />
                       </div>

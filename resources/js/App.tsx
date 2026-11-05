@@ -38,14 +38,14 @@ const AdminMarketingUrlBuilder = React.lazy(() => import('./pages/admin/marketin
 
 // Loading Fallbacks
 const AdminFallback = () => (
-  <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500"></div>
+  <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
+    <div className="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 dark:border-slate-800 border-t-teal-600 dark:border-t-teal-400"></div>
   </div>
 );
 
 const PublicFallback = () => (
   <div className="min-h-[60vh] bg-transparent flex items-center justify-center">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500"></div>
+    <div className="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 dark:border-slate-800 border-t-teal-600 dark:border-t-teal-400"></div>
   </div>
 );
 

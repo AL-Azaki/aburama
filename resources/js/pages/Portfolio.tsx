@@ -62,7 +62,7 @@ export default function Portfolio() {
     : projects.filter(p => p.category === activeCategory);
 
   return (
-    <div className="bg-white dark:bg-gray-900 py-16 min-h-screen transition-colors duration-300">
+    <div className="min-h-screen bg-slate-50 py-10 transition-colors duration-300 dark:bg-slate-950 sm:py-16">
       <Helmet>
         <title>{t('nav.portfolio')} | {settings?.siteName || t('home.title')}</title>
         <meta name="description" content={settings?.siteDescription || t('home.subtitle')} />
@@ -75,31 +75,51 @@ export default function Portfolio() {
       </Helmet>
       <div className="container mx-auto px-4">
         {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
-            {t('portfolio.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">{t('portfolio.titleHighlight')}</span>
+        <div className="relative mx-auto mb-10 max-w-5xl overflow-hidden rounded-[2rem] bg-slate-950 px-6 py-10 text-center shadow-2xl shadow-slate-900/10 sm:px-12 sm:py-14">
+          <div className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute -bottom-28 -right-10 h-72 w-72 rounded-full bg-orange-500/15 blur-3xl" aria-hidden="true" />
+          <div className="relative">
+            <span className="mb-4 inline-flex items-center rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-1.5 text-xs font-bold tracking-wide text-amber-300">
+              {isAr ? 'أبو راما · خبرة تُرى في التفاصيل' : 'Abu Rama · Experience in every detail'}
+            </span>
+            <h1 className="mb-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
+            {t('portfolio.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-amber-500">{t('portfolio.titleHighlight')}</span>
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
             {t('portfolio.subtitle')}
           </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-300 sm:gap-8">
+            <span>{isAr ? 'تنفيذ منظم' : 'Organised delivery'}</span>
+            <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isAr ? 'حلول تناسب احتياجك' : 'Solutions made for you'}</span>
+            <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isAr ? 'تغطية جدة والمملكة' : 'Jeddah & Saudi coverage'}</span>
+          </div>
+          </div>
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="mb-10 flex items-center gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label={isAr ? 'تصفية المشاريع' : 'Filter projects'}>
           {categories.map((cat) => (
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key)}
               aria-pressed={activeCategory === cat.key}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold transition-all duration-300 ${
                 activeCategory === cat.key 
-                  ? 'bg-gray-900 dark:bg-amber-500 text-white shadow-md transform scale-105' 
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  ? 'border-slate-950 bg-slate-950 text-white shadow-lg shadow-slate-900/15 dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950' 
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:text-amber-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-500'
               }`}
             >
               {cat.label}
             </button>
           ))}
+        </div>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
+            {isAr ? `${filteredProjects.length} مشروعًا في معرضنا` : `${filteredProjects.length} projects in our portfolio`}
+          </p>
+          <div className="hidden h-px flex-1 bg-slate-200 dark:bg-slate-800 sm:block" />
         </div>
 
         {/* Featured Interactive Before/After Showcase */}
@@ -127,7 +147,7 @@ export default function Portfolio() {
         </div>
 
         {/* Loading State or Projects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {loading ? (
             // Skeleton State
             [...Array(6)].map((_, i) => (
@@ -163,7 +183,7 @@ export default function Portfolio() {
                 <Link
                   to={targetLink}
                   key={project.id} 
-                  className="group relative rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer h-96 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-800 transition-all duration-500 flex flex-col justify-end"
+                  className="group relative flex h-[28rem] cursor-pointer flex-col justify-end overflow-hidden rounded-[1.75rem] border border-slate-200 bg-gray-100 shadow-lg shadow-slate-900/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl dark:border-slate-800 dark:bg-gray-800"
                 >
                   <OptimizedImage
                     src={activeMedia}
@@ -181,9 +201,9 @@ export default function Portfolio() {
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-900/60 to-transparent opacity-90 transition-opacity duration-300 pointer-events-none" aria-hidden="true"></div>
                   
                   {/* Content */}
-                  <div className="relative z-10 p-6 flex flex-col justify-end transition-transform duration-300">
+                  <div className="relative z-10 p-6 transition-transform duration-300 group-hover:-translate-y-1 sm:p-7">
                     <div className="flex items-center gap-2 mb-3 flex-wrap">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-semibold border border-amber-500/30">
+                      <span className="inline-flex items-center rounded-full border border-amber-300/30 bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300 backdrop-blur-sm">
                         {PORTFOLIO_CATEGORIES.find(c => c.key === project.category)?.label || project.category}
                       </span>
                       {project.location_district && (
@@ -194,7 +214,7 @@ export default function Portfolio() {
                       )}
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 leading-snug group-hover:text-amber-400 transition-colors">
+                    <h3 className="mb-2 text-xl font-extrabold leading-snug text-white transition-colors group-hover:text-amber-300 sm:text-2xl">
                       {project.title}
                     </h3>
 
@@ -221,4 +241,3 @@ export default function Portfolio() {
     </div>
   );
 }
-

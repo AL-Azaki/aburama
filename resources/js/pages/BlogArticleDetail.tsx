@@ -210,7 +210,7 @@ export default function BlogArticleDetail() {
   const title = isAr ? post.title.ar : post.title.en;
   const excerpt = isAr ? post.excerpt.ar : post.excerpt.en;
   const category = isAr ? post.category.ar : post.category.en;
-  const currentUrl = window.location.href;
+  const currentUrl = `${window.location.origin}/blog/${post.slug}`;
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -229,7 +229,7 @@ export default function BlogArticleDetail() {
       name: siteName,
       logo: {
         '@type': 'ImageObject',
-        url: `${window.location.origin}/logo.jpg`,
+        url: `${window.location.origin}/logo.png`,
       },
     },
     mainEntityOfPage: {
@@ -244,6 +244,15 @@ export default function BlogArticleDetail() {
         <title>{`${title} | ${siteName}`}</title>
         <meta name="description" content={excerpt} />
         <link rel="canonical" href={currentUrl} />
+        <meta property="og:title" content={`${title} | ${siteName}`} />
+        <meta property="og:description" content={excerpt} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={currentUrl} />
+        {post.image_path && <meta property="og:image" content={post.image_path} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${title} | ${siteName}`} />
+        <meta name="twitter:description" content={excerpt} />
+        {post.image_path && <meta name="twitter:image" content={post.image_path} />}
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>
 

@@ -92,6 +92,7 @@ export default function About() {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
         <meta name="keywords" content={pageKeywords} />
+        <link rel="canonical" href={`${window.location.origin}/about`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:type" content="website" />
@@ -104,8 +105,10 @@ export default function About() {
       </Helmet>
 
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-28 pb-20 bg-gradient-to-b from-amber-50/60 via-gray-50 to-white dark:from-gray-900 dark:via-gray-800/80 dark:to-gray-900 border-b border-gray-100 dark:border-gray-800">
-        <div className="container mx-auto px-4 max-w-5xl">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
+        <div className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl" aria-hidden="true" />
+        <div className="container relative mx-auto max-w-6xl px-4">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2">
             <Link to="/" className="hover:text-amber-600 transition-colors">
@@ -115,17 +118,49 @@ export default function About() {
             <span className="text-gray-900 dark:text-white font-medium">{t('nav.about')}</span>
           </nav>
 
-          <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm font-semibold mb-6 border border-amber-500/20 shadow-sm">
-              <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{t('about.hero.badge')}</span>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <div className="text-right rtl:text-right ltr:text-left">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-700 shadow-sm dark:text-amber-300 sm:text-sm">
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t('about.hero.badge')}</span>
+              </div>
+              <h1 className="mb-6 max-w-3xl text-4xl font-black leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-5xl md:text-6xl">
+                {t('about.hero.title')}
+              </h1>
+              <p className="max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
+                {t('about.hero.subtitle')}
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center rtl:sm:flex-row-reverse">
+                <Link to="/services" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-amber-500/20 transition hover:-translate-y-0.5 hover:from-amber-400 hover:to-orange-400">
+                  {isAr ? 'استكشف خدماتنا' : 'Explore our services'}
+                  {isAr ? <ArrowLeft className="h-5 w-5" aria-hidden="true" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
+                </Link>
+                <Link to="/contact" className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-3.5 font-bold text-slate-700 transition hover:border-amber-300 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                  {isAr ? 'تحدث مع فريقنا' : 'Talk to our team'}
+                </Link>
+              </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight tracking-tight">
-              {t('about.hero.title')}
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
-              {t('about.hero.subtitle')}
-            </p>
+            <div className="relative mx-auto w-full max-w-md">
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-amber-400/30 to-orange-500/5 blur-xl" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-6 text-white shadow-2xl sm:p-8">
+                <div className="mb-8 flex items-start justify-between gap-4">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300">
+                    <ShieldCheck className="h-7 w-7" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-300">
+                    {isAr ? 'جاهزون لخدمتك' : 'Ready to help'}
+                  </span>
+                </div>
+                <h2 className="mb-3 text-2xl font-extrabold">{isAr ? 'نرتب التفاصيل قبل التنفيذ' : 'We organise the details before work begins'}</h2>
+                <p className="mb-8 text-sm leading-7 text-slate-300">
+                  {isAr ? 'نبدأ بفهم احتياجك، ثم نوضح نطاق العمل والخطوة المناسبة دون تعقيد.' : 'We start by understanding your needs, then clarify the scope and the right next step.'}
+                </p>
+                <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-5">
+                  <div><strong className="block text-2xl font-black text-amber-300">12+</strong><span className="text-xs text-slate-400">{isAr ? 'سنة خبرة' : 'Years experience'}</span></div>
+                  <div><strong className="block text-2xl font-black text-amber-300">100%</strong><span className="text-xs text-slate-400">{isAr ? 'وضوح في العمل' : 'Clear process'}</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -372,4 +407,3 @@ export default function About() {
     </div>
   );
 }
-

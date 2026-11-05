@@ -63,11 +63,11 @@ export default function PublicLayout() {
       },
       {
         "@type": "AdministrativeArea",
-        "name": "All Saudi Arabia Regions"
+        "name": "Abhur Al Shamaliyah"
       },
       {
         "@type": "AdministrativeArea",
-        "name": "All Saudi Arabia Regions"
+        "name": "Abhur Al Janubiyah"
       },
       {
         "@type": "AdministrativeArea",

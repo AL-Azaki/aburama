@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { SearchX, FolderOpen, AlertOctagon, HelpCircle } from 'lucide-react';
 import { Button, type ButtonProps } from '../ui/Button';
 
@@ -29,30 +29,30 @@ const variantIcons: Record<EmptyStateVariant, React.ElementType> = {
 };
 
 const variantColors: Record<EmptyStateVariant, { iconBg: string; iconColor: string }> = {
-  default: { iconBg: 'bg-gray-50 dark:bg-gray-800', iconColor: 'text-gray-400 dark:text-gray-500' },
-  search: { iconBg: 'bg-blue-50 dark:bg-blue-900/20', iconColor: 'text-blue-500 dark:text-blue-400' },
-  'no-data': { iconBg: 'bg-amber-50 dark:bg-amber-900/20', iconColor: 'text-amber-500 dark:text-amber-400' },
-  error: { iconBg: 'bg-red-50 dark:bg-red-900/20', iconColor: 'text-red-500 dark:text-red-400' },
+  default: { iconBg: 'bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60', iconColor: 'text-slate-500 dark:text-slate-400' },
+  search: { iconBg: 'bg-sky-50 dark:bg-sky-500/10 border border-sky-200/60 dark:border-sky-500/20', iconColor: 'text-sky-600 dark:text-sky-400' },
+  'no-data': { iconBg: 'bg-teal-50 dark:bg-teal-500/10 border border-teal-200/60 dark:border-teal-500/20', iconColor: 'text-teal-600 dark:text-teal-400' },
+  error: { iconBg: 'bg-rose-50 dark:bg-rose-500/10 border border-rose-200/60 dark:border-rose-500/20', iconColor: 'text-rose-600 dark:text-rose-400' },
 };
 
 const sizeStyles: Record<EmptyStateSize, { container: string; iconSize: string; title: string; desc: string }> = {
   sm: {
-    container: 'py-6 px-4',
-    iconSize: 'w-12 h-12 p-3',
-    title: 'text-base',
+    container: 'py-8 px-4',
+    iconSize: 'w-11 h-11 p-2.5',
+    title: 'text-sm font-semibold',
     desc: 'text-xs',
   },
   md: {
     container: 'py-12 px-6',
-    iconSize: 'w-16 h-16 p-4',
-    title: 'text-lg',
-    desc: 'text-sm',
+    iconSize: 'w-13 h-13 p-3.5',
+    title: 'text-base sm:text-lg font-bold',
+    desc: 'text-xs sm:text-sm',
   },
   lg: {
     container: 'py-16 px-8',
-    iconSize: 'w-20 h-20 p-5',
-    title: 'text-xl',
-    desc: 'text-base',
+    iconSize: 'w-16 h-16 p-4',
+    title: 'text-lg sm:text-xl font-bold',
+    desc: 'text-sm sm:text-base',
   },
 };
 
@@ -72,7 +72,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   const styles = sizeStyles[size];
 
   const bgClasses = withBackground 
-    ? 'bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm' 
+    ? 'bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs' 
     : '';
 
   return (
@@ -81,7 +81,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       role="region"
       aria-label={title}
     >
-      <div className={`rounded-full mb-4 flex items-center justify-center transition-colors ${iconBg}`}>
+      <div className={`rounded-xl mb-4 flex items-center justify-center transition-colors ${iconBg}`}>
         {icon ? (
           icon
         ) : (
@@ -89,21 +89,22 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         )}
       </div>
       
-      <h3 className={`font-bold text-gray-900 dark:text-white mb-2 ${styles.title}`}>
+      <h3 className={`text-slate-900 dark:text-white mb-1.5 tracking-tight ${styles.title}`}>
         {title}
       </h3>
       
       {description && (
-        <p className={`text-gray-500 dark:text-gray-400 max-w-md mx-auto leading-relaxed ${styles.desc}`}>
+        <p className={`text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed ${styles.desc}`}>
           {description}
         </p>
       )}
 
       {(primaryAction || secondaryAction) && (
-        <div className="flex items-center justify-center gap-3 mt-8 w-full flex-wrap">
+        <div className="flex items-center justify-center gap-2.5 mt-6 w-full flex-wrap">
           {secondaryAction && (
             <Button 
               variant="outline" 
+              size="sm"
               {...secondaryAction}
             >
               {secondaryAction.label}
@@ -112,6 +113,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           {primaryAction && (
             <Button 
               variant="primary" 
+              size="sm"
               {...primaryAction}
             >
               {primaryAction.label}

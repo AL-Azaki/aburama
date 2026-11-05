@@ -1,0 +1,1 @@
+import{A as e,L as t,P as n,k as r}from"./stringify-CCcdvjoU.js";import{$ as i}from"./main-BPR6Pj8M.js";import{a,i as o}from"./webdriver-detection-BYElLJ61.js";var s=new o(a.LOAD_TIME);if(n){let n=e.performance;i(()=>{setTimeout(()=>{if(s.isValid||!n)return;let e=r();s.update({value:e?e.loadEventEnd:n.timing?.loadEventEnd-t})},0)},!0)}export{s as t};

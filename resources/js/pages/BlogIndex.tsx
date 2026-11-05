@@ -99,12 +99,14 @@ export default function BlogIndex() {
     ? 'أدلة هندسية ومقالات متخصصة في أعمال الكهرباء والشبكات وكاميرات المراقبة والسباكة في جدة وجميع مناطق المملكة، نصائح لحماية منزلك وتوفير الطاقة.'
     : 'Professional engineering guides and technical articles on electrical, structured cabling, CCTV, and plumbing solutions across Jeddah and All Saudi Arabia Regions.';
 
+  const canonicalUrl = `${window.location.origin}/blog`;
+
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: pageTitle,
     description: pageDesc,
-    url: window.location.href,
+    url: canonicalUrl,
     publisher: {
       '@type': 'Organization',
       name: siteName,
@@ -116,29 +118,50 @@ export default function BlogIndex() {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">{JSON.stringify(blogSchema)}</script>
       </Helmet>
 
       {/* Hero Header Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800 py-24 text-white">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-400 text-sm font-semibold mb-6 border border-amber-500/20">
+      <section className="relative overflow-hidden bg-slate-950 py-12 text-white sm:py-20">
+        <div className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-amber-500/20 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-orange-500/15 blur-3xl" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="text-right rtl:text-right ltr:text-left">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-bold tracking-wide text-amber-300 sm:text-sm">
             <Sparkles className="w-4 h-4 shrink-0 animate-pulse" aria-hidden="true" />
             <span>{isAr ? 'مركز المعرفة التقنية المعتمد' : 'Certified Technical Knowledge Center'}</span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+          <h1 className="mb-5 text-3xl font-black leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
             {isAr ? 'مقالات وأدلة ' : 'Engineering Guides & '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
               {isAr ? 'أبو راما الهندسية' : 'Technical Articles'}
             </span>
           </h1>
-          <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-300 leading-relaxed">
+          <p className="max-w-2xl text-base leading-8 text-slate-300 sm:text-xl">
             {isAr
               ? 'نضع بين يديك خلاصة خبرة مهندسينا الميدانيين في جدة وجميع مناطق المملكة لمساعدتك في فهم وحل التحديات الكهربائية والشبكية والأمنية في منزلك ومنشأتك.'
               : 'Practical engineering insights, maintenance tips, and field strategies directly from our certified technicians across Jeddah and All Saudi Arabia Regions.'}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold text-slate-300 sm:gap-7">
+            <span>{isAr ? 'نصائح قابلة للتطبيق' : 'Practical advice'}</span>
+            <span className="h-1 w-1 self-center rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isAr ? 'خبرة ميدانية' : 'Field experience'}</span>
+            <span className="h-1 w-1 self-center rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isAr ? 'لمنزلك ومنشأتك' : 'For home and business'}</span>
+          </div>
+          </div>
+          <div className="hidden rounded-[2rem] border border-white/10 bg-white/5 p-7 backdrop-blur-sm lg:block">
+            <BookOpen className="mb-6 h-9 w-9 text-amber-300" aria-hidden="true" />
+            <h2 className="mb-3 text-2xl font-extrabold">{isAr ? 'اقرأ بوضوح، وقرر بثقة' : 'Understand clearly. Decide confidently.'}</h2>
+            <p className="text-sm leading-7 text-slate-300">{isAr ? 'أدلة مختصرة تساعدك على فهم المشكلة، معرفة الخيارات، والاستعداد للخطوة المناسبة.' : 'Clear guides to help you understand the issue, compare options, and choose the right next step.'}</p>
+          </div>
+          </div>
         </div>
       </section>
 
@@ -147,10 +170,11 @@ export default function BlogIndex() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Search Bar & Filters Header */}
-          <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-12 bg-gray-50 dark:bg-gray-800/50 p-6 rounded-3xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+          <div className="mb-12 rounded-[1.75rem] border border-slate-200/80 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex flex-col items-stretch justify-between gap-5 md:flex-row md:items-center">
             
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
+            <div className="flex w-full items-center gap-2 overflow-x-auto pb-1 md:w-auto md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mr-2 flex items-center gap-1.5 shrink-0">
                 <Filter className="w-3.5 h-3.5" aria-hidden="true" />
                 {isAr ? 'التصنيف:' : 'Filter:'}
@@ -159,10 +183,10 @@ export default function BlogIndex() {
                 <button
                   key={cat.key}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 shrink-0 ${
+                  className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-300 sm:text-sm ${
                     selectedCategory === cat.key
-                      ? 'bg-amber-500 text-gray-950 shadow-md scale-105 font-bold'
-                      : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
+                      ? 'border-amber-500 bg-amber-500 text-slate-950 shadow-md'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
                   {cat.label}
@@ -171,13 +195,13 @@ export default function BlogIndex() {
             </div>
 
             {/* Internal Search Input */}
-            <div className="relative w-full md:w-80 shrink-0">
+            <div className="relative w-full shrink-0 md:w-80">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isAr ? 'البحث الداخلي في المقالات...' : 'Search articles...'}
-                className={`w-full py-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm transition-all ${
+                className={`w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 text-sm text-slate-900 placeholder-slate-400 shadow-none transition-all focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white ${
                   isAr ? 'pr-10 pl-4' : 'pl-10 pr-4'
                 }`}
               />
@@ -186,6 +210,7 @@ export default function BlogIndex() {
                 aria-hidden="true"
               />
             </div>
+          </div>
           </div>
 
           {/* Posts Grid */}
@@ -220,18 +245,19 @@ export default function BlogIndex() {
                 return (
                   <article
                     key={post.id}
-                    className="group bg-white dark:bg-gray-800 rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:border-amber-500 dark:hover:border-amber-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1.5"
+                    className="group flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-2xl dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div>
                       {/* Card Image */}
-                      <div className="relative h-56 overflow-hidden bg-gray-100 dark:bg-gray-900">
+                      <div className="relative h-56 overflow-hidden bg-slate-100 dark:bg-slate-950 sm:h-60">
                         <img
                           src={post.image_path}
                           alt={title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                           loading="lazy"
                         />
-                        <div className="absolute top-4 right-4 z-10">
+                        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/60 to-transparent" aria-hidden="true" />
+                        <div className="absolute right-4 top-4 z-10">
                           <span className="px-3.5 py-1.5 rounded-full bg-gray-950/80 backdrop-blur-md text-amber-400 text-xs font-bold border border-white/10 shadow-sm">
                             {category}
                           </span>
@@ -239,8 +265,8 @@ export default function BlogIndex() {
                       </div>
 
                       {/* Card Body */}
-                      <div className="p-6 md:p-8">
-                        <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mb-3">
+                      <div className="p-6 sm:p-7">
+                        <div className="mb-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                           <span className="flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
                             {isAr ? `${post.reading_time} دقائق قراءة` : `${post.reading_time} min read`}
@@ -255,20 +281,20 @@ export default function BlogIndex() {
                           </span>
                         </div>
 
-                        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-amber-500 transition-colors leading-snug">
+                        <h2 className="mb-3 text-xl font-extrabold leading-snug text-slate-950 transition-colors group-hover:text-amber-500 dark:text-white">
                           <Link to={`/blog/${post.slug}`} className="hover:underline">
                             {title}
                           </Link>
                         </h2>
 
-                        <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-3 leading-relaxed mb-6">
+                        <p className="mb-2 line-clamp-3 text-sm leading-7 text-slate-600 dark:text-slate-400">
                           {excerpt}
                         </p>
                       </div>
                     </div>
 
                     {/* Card Footer CTA */}
-                    <div className="px-6 md:px-8 pb-6 md:pb-8 pt-0 mt-auto">
+                    <div className="mt-auto border-t border-slate-100 px-6 pb-6 pt-4 dark:border-slate-800 sm:px-7 sm:pb-7">
                       <Link
                         to={`/blog/${post.slug}`}
                         className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm group-hover:gap-3 transition-all duration-300"
@@ -319,4 +345,3 @@ export default function BlogIndex() {
     </div>
   );
 }
-

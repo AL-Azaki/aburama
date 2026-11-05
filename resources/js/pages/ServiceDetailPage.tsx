@@ -351,14 +351,14 @@ export const ServiceDetailPage: React.FC = () => {
                   <Link
                     key={project.id}
                     to={`/portfolio/${project.slug}`}
-                    className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-64 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 block"
+                    className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-64 bg-slate-100 dark:bg-slate-800 border border-gray-200 dark:border-gray-700 block"
                   >
                     {imgUrl ? (
-                      <img src={imgUrl} alt={project.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <img src={imgUrl} alt={project.title} className="absolute inset-0 z-10 w-full h-full object-contain p-2 transition-transform duration-700 group-hover:scale-[1.02]" />
                     ) : (
                       <div className="absolute inset-0 w-full h-full flex items-center justify-center text-gray-400">بدون صورة</div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-900/60 to-transparent opacity-90 transition-opacity duration-300 pointer-events-none"></div>
+                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-gray-950/90 via-gray-900/20 to-transparent opacity-80 transition-opacity duration-300 pointer-events-none"></div>
                     <div className="relative z-10 p-6 flex flex-col justify-end h-full">
                       <h3 className="text-lg font-bold text-white mb-2 leading-snug group-hover:text-amber-400 transition-colors line-clamp-2">
                         {project.title}

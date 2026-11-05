@@ -68,9 +68,9 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       const defaultSettings = {
         companyNameAr: 'أبو راما',
         companyNameEn: 'Abu Rama',
-        logoUrl: '/logo.jpg',
+        logoUrl: '/logo.png',
         faviconUrl: '/favicon.ico',
-        ogImageUrl: '/logo.jpg',
+        ogImageUrl: '/logo.png',
         siteTitle: '',
         copyrightText: '',
         siteName: '',
@@ -102,9 +102,9 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       setSettings({
         companyNameAr: 'أبو راما',
         companyNameEn: 'Abu Rama',
-        logoUrl: '/logo.jpg',
+        logoUrl: '/logo.png',
         faviconUrl: '/favicon.ico',
-        ogImageUrl: '/logo.jpg',
+        ogImageUrl: '/logo.png',
         siteTitle: '',
         copyrightText: '',
         siteName: '',

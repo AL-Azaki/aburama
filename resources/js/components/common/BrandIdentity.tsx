@@ -9,7 +9,7 @@ interface BrandIdentityProps {
 
 export default function BrandIdentity({
   className = '',
-  textClassName = 'text-gray-950 dark:text-white',
+  textClassName = 'text-slate-900 dark:text-white',
 }: BrandIdentityProps) {
   const { i18n } = useTranslation();
   const isEnglish = i18n.language === 'en';
@@ -18,14 +18,14 @@ export default function BrandIdentity({
 
   return (
     <div className={`flex items-center gap-3 ${className}`} aria-label={companyName}>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-lg shadow-amber-500/20 md:h-12 md:w-12">
-        <Zap className="h-6 w-6 fill-current md:h-7 md:w-7" aria-hidden="true" />
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-sm shadow-teal-600/20 md:h-11 md:w-11">
+        <Zap className="h-5 w-5 fill-current md:h-6 md:w-6" aria-hidden="true" />
       </span>
-      <span className="flex flex-col justify-center text-right leading-none">
-        <span className={`text-xl font-extrabold tracking-tight md:text-2xl ${textClassName}`}>
+      <span className="flex flex-col justify-center text-start leading-none">
+        <span className={`text-lg font-extrabold tracking-tight md:text-xl ${textClassName}`}>
           {companyName}
         </span>
-        <span className="mt-1 text-[9px] font-bold tracking-wide text-blue-600 dark:text-blue-400 md:text-[10px]">
+        <span className="mt-1 text-[10px] font-semibold tracking-wide text-teal-600 dark:text-teal-400">
           {descriptor}
         </span>
       </span>

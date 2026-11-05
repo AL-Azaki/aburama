@@ -96,7 +96,7 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
       onTouchEnd={() => setTouchStart(null)}
     >
       <Link to={`/services/${service.slug}`} className="block">
-        <div dir={isAr ? "rtl" : "ltr"} className={`relative mb-6 aspect-[1.18] w-full overflow-hidden bg-slate-100 transition-all duration-300 group-hover:shadow-lg dark:bg-slate-800`}>
+        <div dir={isAr ? "rtl" : "ltr"} className={`relative aspect-[1.18] w-full overflow-hidden bg-slate-100 transition-all duration-300 group-hover:shadow-lg dark:bg-slate-800`}>
           {totalImages > 0 ? (
             <div 
               className="flex w-full h-full transition-transform duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)]"
@@ -117,6 +117,7 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
               {service.icon && iconMap[service.icon] ? iconMap[service.icon] : <PenTool className="w-12 h-12 text-gray-500 dark:text-gray-400" aria-hidden="true" />}
             </div>
           )}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/45 to-transparent" aria-hidden="true" />
           
           {/* Navigation Controls */}
           {totalImages > 1 && (
@@ -135,19 +136,24 @@ function ServiceCard({ service, index, isAr, t }: { service: ServiceType; index:
             </>
           )}
         </div>
-        <h3 className="mb-3 text-2xl font-black tracking-tight text-slate-950 transition-colors group-hover:text-amber-500 dark:text-white">{service.title}</h3>
+        <div className="px-6 pt-6 sm:px-7">
+          <h3 className="mb-1 text-xl font-extrabold leading-snug tracking-tight text-slate-950 transition-colors group-hover:text-amber-500 dark:text-white sm:text-2xl">{service.title}</h3>
+          <p className="text-xs font-semibold text-slate-400">{isAr ? 'حل عملي بجودة موثوقة' : 'Practical solutions, reliable quality'}</p>
+        </div>
       </Link>
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="px-6 pt-5 sm:px-7">
+        <div className="flex min-h-8 flex-wrap gap-2">
         {service.category && (
           <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-bold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
             {service.category}
           </span>
         )}
+        </div>
       </div>
-      <p className="mb-8 flex-grow leading-7 text-slate-600 dark:text-slate-400">
+      <p className="mb-8 flex-grow px-6 pt-4 leading-7 text-slate-600 dark:text-slate-400 sm:px-7">
         {service.description}
       </p>
-      <div className="mt-auto flex items-center justify-between gap-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+      <div className="mx-6 mt-auto flex items-center justify-between gap-4 border-t border-slate-100 px-0 pb-6 pt-4 dark:border-slate-800 sm:mx-7 sm:pb-7">
         <Link 
           to={`/services/${service.slug}`}
           className="inline-flex items-center text-sm font-bold text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
@@ -201,16 +207,27 @@ export default function Services() {
       </Helmet>
       <div className="container mx-auto px-4">
         {/* Header Section */}
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <div className="mb-5 inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-400">
-            خدمات مختارة لاحتياجك
+        <div className="relative mx-auto mb-14 max-w-5xl overflow-hidden rounded-[2rem] bg-slate-950 px-6 py-10 text-center shadow-2xl shadow-slate-900/10 sm:px-12 sm:py-14">
+          <div className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute -bottom-28 -right-10 h-72 w-72 rounded-full bg-orange-500/15 blur-3xl" aria-hidden="true" />
+          <div className="relative">
+          <div className="mb-5 inline-flex items-center rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-bold tracking-wide text-amber-300">
+            {isAr ? 'خدمات مختارة لاحتياجك' : 'Services selected for your needs'}
           </div>
-          <h1 className="mb-6 text-4xl font-black tracking-tight text-slate-950 dark:text-white md:text-6xl">
+          <h1 className="mb-5 text-3xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
             {t('services.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">{t('services.titleHighlight')}</span>
           </h1>
-          <p className="text-lg leading-8 text-slate-600 dark:text-slate-400">
+          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
             {t('services.subtitle')}
           </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-300 sm:gap-8">
+            <span>{isAr ? 'وضوح في التفاصيل' : 'Clear details'}</span>
+            <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isAr ? 'تنفيذ احترافي' : 'Professional delivery'}</span>
+            <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{isAr ? 'دعم من البداية للنهاية' : 'Support from start to finish'}</span>
+          </div>
+          </div>
         </div>
 
         {/* Services Grid */}
